@@ -9,10 +9,15 @@ Porta: 5510
 - Equipe: sem agentes lp-*; papéis executados pelo Diretor; revisão dupla com subagentes general-purpose.
 
 ## Etapa atual
-1 → 2
+5 — revisão dupla (subagentes independentes) em andamento.
+
+## Feito
+- Etapa 3: direção A escolhida pelo David (com acabamento tipográfico/catálogo editorial da B; refs. de princípio Dondoli, La Cremeria de Cádiz, Messina). Direções e capturas guardadas em direcoes/ e docs/direcoes-capturas/.
+- Etapa 3.5/4: site/ completo; teste R1 (scripts/teste-r1.mjs) 13/13 OK; npm run qa 0 crítico / 0 importante (commit 45ca421).
+- Geradores: scripts/gerar-potes.mjs (SVG por sabor), scripts/gerar-html.mjs (seletor + catálogo estáticos), scripts/gerar-og.mjs.
 
 ## Pendências
-- nenhuma
+- Consolidar docs/qa.md após os pareceres; corrigir críticos/importantes; QA de novo.
 
 ## Próximo passo
-Estratégia e copy.
+Etapa 6: apresentar o preview (http://localhost:5510) ao David.
