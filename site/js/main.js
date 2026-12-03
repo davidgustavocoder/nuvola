@@ -1,5 +1,5 @@
 // Nuvola (DEMO) — interações. Sem dependências.
-import { SABORES, DESTAQUES, GRUPOS, SELOS, PRECO, preco500 } from './sabores.js';
+import { SABORES, DESTAQUES, GRUPOS, SELOS, PRECO, preco500, poteSrc } from './sabores.js';
 
 window.__nuvolaOk = true;
 const $ = (s, r = document) => r.querySelector(s);
@@ -14,7 +14,8 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------- Topo e menu ---------- */
 const topo = $('#topo'), menu = $('#menu'), botaoMenu = $('.topo__menu'), hero = $('#inicio');
-new IntersectionObserver(([e]) => topo.classList.toggle('topo--solido', !e.isIntersecting), { rootMargin: '-64px 0px 0px' }).observe(hero);
+const topoSolido = () => topo.classList.toggle('topo--solido', scrollY > 24);
+addEventListener('scroll', topoSolido, { passive: true }); topoSolido();
 const fecharMenu = (foco) => { menu.classList.remove('menu--aberto'); botaoMenu.setAttribute('aria-expanded', 'false'); botaoMenu.querySelector('.sr').textContent = 'Abrir menu'; if (foco) botaoMenu.focus(); };
 botaoMenu.addEventListener('click', () => {
   const abrir = botaoMenu.getAttribute('aria-expanded') !== 'true';
@@ -60,29 +61,93 @@ function aplicarCena(s, img) {
   campo('preco').forEach((e) => (e.textContent = real(preco500(s))));
   campo('curto').forEach((e) => (e.textContent = s.curto));
   campo('cta').forEach((e) => (e.href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`)));
-  // palavra gigante (desktop)
-  palavra.setAttribute('data-troca', '');
-  setTimeout(() => { palavra.firstElementChild.textContent = s.curto; palavra.removeAttribute('data-troca'); }, reduzido.matches ? 0 : 220);
-  // pote: o novo já está decodificado; o antigo sai
+  campo('selo').forEach((e) => (e.textContent = real(preco500(s))));
+  // pote: o novo já está decodificado; o antigo sai pelo lado, inclinado, e o novo entra pelo outro (Ficha R1)
   const novoP = poteAtivo === 'a' ? 'b' : 'a', velhoP = potes[poteAtivo];
   const n = potes[novoP];
-  n.src = img.src; n.alt = `Pote de gelato sabor ${s.nome}`; n.removeAttribute('aria-hidden');
+  n.getAnimations().forEach((a) => a.cancel()); velhoP.getAnimations().forEach((a) => a.cancel());
+  n.src = img.src; n.alt = `Pote de gelato sabor ${s.nome}`; n.removeAttribute('aria-hidden'); n.hidden = false;
   velhoP.alt = ''; velhoP.setAttribute('aria-hidden', 'true');
-  if (reduzido.matches) { n.hidden = false; n.removeAttribute('data-estado'); velhoP.hidden = true; }
-  else {
-    n.dataset.estado = 'entra'; n.hidden = false;
-    velhoP.dataset.estado = 'sai';
-    requestAnimationFrame(() => requestAnimationFrame(() => n.removeAttribute('data-estado')));
-    const v = velhoP; setTimeout(() => { if (v !== potes[poteAtivo]) { v.hidden = true; v.removeAttribute('data-estado'); } }, 460);
-  }
   poteAtivo = novoP;
+  if (reduzido.matches) {
+    velhoP.hidden = true;
+    palavra.firstElementChild.textContent = s.curto;
+    trocarIngredientes(s);
+    return;
+  }
+  const largo = innerWidth >= 960, k = largo ? 1 : 0.6;
+  velhoP.animate([{ transform: 'none', opacity: 1, offset: 0 }, { opacity: 1, offset: .35 }, { transform: `translate(${-78 * k}%, ${-16 * k}%) rotate(-16deg) scale(.86)`, opacity: 0, offset: 1 }],
+    { duration: 380, easing: 'cubic-bezier(.55,0,.8,.25)', fill: 'forwards' })
+    .finished.then(() => { if (velhoP !== potes[poteAtivo]) velhoP.hidden = true; }).catch(() => {});
+  n.animate([{ transform: `translate(${70 * k}%, ${20 * k}%) rotate(14deg) scale(.9)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+    { duration: 760, delay: 160, easing: 'cubic-bezier(.3,1.4,.55,1)', fill: 'backwards' });
+  // selo: estoura e volta inclinado
+  selo.getAnimations().forEach((a) => a.cancel());
+  selo.animate([{ transform: 'rotate(-40deg) scale(.2)', opacity: 0 }, { transform: 'rotate(-12deg) scale(1)', opacity: 1 }],
+    { duration: 520, delay: 380, easing: 'cubic-bezier(.3,1.6,.55,1)', fill: 'backwards' });
+  // palavra gigante: a antiga sobe e some, a nova sobe de baixo
+  const w = palavra.firstElementChild;
+  w.getAnimations().forEach((a) => a.cancel());
+  const saiW = w.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-40%)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+  saiW.finished.then(() => {
+      w.textContent = s.curto; saiW.cancel();
+      w.animate([{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.2,.7,.1,1)' });
+    }).catch(() => { w.textContent = s.curto; });
+  // texto do sabor: entra pela esquerda
+  $('.hero__sabor', hero).animate([{ transform: 'translateX(-18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'backwards' });
+  trocarIngredientes(s);
+}
+// ingredientes: os antigos saem para fora, os novos estouram em sequência
+const ingrs = $$('.ingr', hero), selo = $('.hero__selo', hero);
+function trocarIngredientes(s) {
+  const usar = (el, i) => el.querySelector('use').setAttribute('href', `assets/img/ingredientes.svg#${s.ingr[i]}`);
+  if (reduzido.matches) { ingrs.forEach(usar); return; }
+  ingrs.forEach((el, i) => {
+    el.getAnimations().filter((a) => !(a instanceof CSSAnimation)).forEach((a) => a.cancel());
+    const svg = el.firstElementChild;
+    svg.getAnimations().forEach((a) => a.cancel());
+    const dx = i === 1 ? 60 : -60;
+    const sai = svg.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}%, -30%) scale(.3) rotate(-60deg)`, opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+    sai.finished.then(() => {
+        usar(el, i); sai.cancel();
+        svg.animate([{ transform: 'scale(0) rotate(90deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: 280 + i * 90, easing: 'cubic-bezier(.3,1.7,.55,1)', fill: 'backwards' });
+      }).catch(() => usar(el, i));
+  });
+}
+// profundidade: as camadas acompanham o cursor (só desktop com ponteiro fino)
+const ponteiro = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)');
+let quadro = 0;
+hero.addEventListener('pointermove', (e) => {
+  if (!ponteiro.matches || reduzido.matches || quadro) return;
+  quadro = requestAnimationFrame(() => {
+    quadro = 0;
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+    hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+  });
+});
+hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+// flutuação contínua: botão de pausa (WCAG 2.2.2); pausa fora da tela e com a aba oculta
+const pausa = $('.hero__pausa', hero);
+let pausadoPeloUsuario = false, heroVisivel = true;
+const aplicarPausa = () => hero.classList.toggle('hero--pausado', pausadoPeloUsuario || !heroVisivel || document.hidden);
+if (document.documentElement.classList.contains('mov')) {
+  pausa.hidden = false;
+  pausa.addEventListener('click', () => {
+    pausadoPeloUsuario = !pausadoPeloUsuario;
+    pausa.setAttribute('aria-pressed', pausadoPeloUsuario);
+    pausa.querySelector('.sr').textContent = pausadoPeloUsuario ? 'Retomar animação' : 'Pausar animação';
+    aplicarPausa();
+  });
+  new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; aplicarPausa(); }).observe(hero);
+  document.addEventListener('visibilitychange', aplicarPausa);
 }
 async function selecionar(id) {
   if (id === exibida && !grupo.hasAttribute('aria-busy')) return;
   const meu = ++pedido, s = porId[id];
   grupo.setAttribute('aria-busy', 'true');
   marcar(id, 'data-pendente'); marcar(null, 'data-erro'); aviso.textContent = '';
-  const img = new Image(); img.src = `assets/img/pote-${id}.svg`;
+  const img = new Image(); img.src = poteSrc(s);
   let ok = true;
   try { await img.decode(); } catch { ok = false; }
   if (meu !== pedido) return; // chegou outra seleção no meio: a última vence
@@ -106,7 +171,7 @@ botoes.forEach((b, i) => {
   });
 });
 // pré-carrega os 6 potes do seletor depois da primeira pintura
-addEventListener('load', () => setTimeout(() => DESTAQUES.slice(1).forEach((s) => { const i = new Image(); i.src = `assets/img/pote-${s.id}.svg`; }), 600));
+addEventListener('load', () => setTimeout(() => DESTAQUES.slice(1).forEach((s) => { const i = new Image(); i.src = poteSrc(s); }), 600));
 
 /* ---------- 2. Monte seu pote ---------- */
 const form = $('#montador'), lista = $('#montador-lista'), vazio = $('#montador-vazio'), conta = $('#montador-conta');
@@ -176,7 +241,7 @@ function abrirDetalhe(id, de) {
   const s = porId[id], i = SABORES.indexOf(s);
   atual = id; origem = de;
   dlg.style.setProperty('--d-bg', s.bg); dlg.style.setProperty('--d-deep', s.deep);
-  dImg.src = `assets/img/pote-${id}.svg`; dImg.alt = `Pote de gelato sabor ${s.nome}`;
+  dImg.src = poteSrc(s); dImg.alt = `Pote de gelato sabor ${s.nome}`;
   $('#detalhe-meta').textContent = `${String(i + 1).padStart(2, '0')} · ${GRUPOS[s.grupo]}`;
   $('#detalhe-nome').textContent = s.nome;
   $('#detalhe-nota').textContent = s.nota;

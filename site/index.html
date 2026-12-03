@@ -36,7 +36,7 @@
 <header class="topo" id="topo">
   <a class="logo" href="#inicio" aria-label="Nuvola, início">nuvola</a>
   <nav class="menu" id="menu" aria-label="Principal">
-    <a href="#sabores">Sabores</a><a href="#como-pedir">Monte seu pote</a><a href="#a-casa">A casa</a><a href="#duvidas">Dúvidas</a>
+    <a href="#como-pedir">Monte seu pote</a><a href="#sabores">Sabores</a><a href="#a-casa">A casa</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="btn btn--linha topo__wa" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">WhatsApp <small>demo</small></a>
   <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i aria-hidden="true"></i></button>
@@ -66,29 +66,70 @@
       <p class="aviso-demo" data-entra="3">Site de demonstração: o WhatsApp usa um número fictício.</p>
     </div>
     <div class="hero__produto" data-entra="2">
-      <img class="hero__pote" data-pote="a" src="assets/img/pote-pistache.svg" width="400" height="480" alt="Pote de gelato sabor Pistache siciliano" fetchpriority="high" decoding="async">
-      <img class="hero__pote" data-pote="b" src="data:," width="400" height="480" alt="" aria-hidden="true" hidden>
+      <div class="hero__ingredientes" aria-hidden="true">
+        <span class="ingr" data-slot="1"><svg viewBox="0 0 64 64"><use href="assets/img/ingredientes.svg#pistache-noz"/></svg></span>
+        <span class="ingr" data-slot="2"><svg viewBox="0 0 64 64"><use href="assets/img/ingredientes.svg#pistache-grao"/></svg></span>
+        <span class="ingr" data-slot="3"><svg viewBox="0 0 64 64"><use href="assets/img/ingredientes.svg#pistache-noz"/></svg></span>
+      </div>
+      <i class="hero__sombra" aria-hidden="true"></i>
+      <div class="hero__flutua">
+        <img class="hero__pote" data-pote="a" src="assets/img/pote-pistache.svg" width="400" height="480" alt="Pote de gelato sabor Pistache siciliano" fetchpriority="high" decoding="async">
+        <img class="hero__pote" data-pote="b" src="data:," width="400" height="480" alt="" aria-hidden="true" hidden>
+        <span class="hero__selo" aria-hidden="true"><small>500 ml</small><b data-v="selo">R$ 42</b></span>
+      </div>
     </div>
   </div>
   <div class="seletor" data-entra="4">
     <div class="seletor__grupo" role="radiogroup" aria-label="Sabores em destaque" id="seletor">
 <!-- seletor:inicio -->
-      <button type="button" role="radio" aria-checked="true" tabindex="0" data-id="pistache" style="--c:#B7CE97"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">01</span><span class="seletor__nome">Pistache</span></button>
-      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="morango" style="--c:#F1AAB4"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">02</span><span class="seletor__nome">Morango</span></button>
-      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="maracuja" style="--c:#F3D37C"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">03</span><span class="seletor__nome">Maracujá</span></button>
-      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="mirtilo" style="--c:#C4BCE6"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">04</span><span class="seletor__nome">Mirtilo</span></button>
-      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="doce-de-leite" style="--c:#E4BF94"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">05</span><span class="seletor__nome">Doce de leite</span></button>
-      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="cacau" style="--c:#94705E"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">06</span><span class="seletor__nome">Cacau</span></button>
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-id="pistache" style="--c:#B7CE97"><img class="seletor__pote" src="assets/img/pote-pistache.svg" width="40" height="48" alt=""><span class="seletor__n" aria-hidden="true">01</span><span class="seletor__nome">Pistache</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="morango" style="--c:#F1AAB4"><img class="seletor__pote" src="assets/img/pote-morango.svg" width="40" height="48" alt=""><span class="seletor__n" aria-hidden="true">02</span><span class="seletor__nome">Morango</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="maracuja" style="--c:#F3D37C"><img class="seletor__pote" src="assets/img/pote-maracuja.svg" width="40" height="48" alt=""><span class="seletor__n" aria-hidden="true">03</span><span class="seletor__nome">Maracujá</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="mirtilo" style="--c:#C4BCE6"><img class="seletor__pote" src="assets/img/pote-mirtilo.svg" width="40" height="48" alt=""><span class="seletor__n" aria-hidden="true">04</span><span class="seletor__nome">Mirtilo</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="doce-de-leite" style="--c:#E4BF94"><img class="seletor__pote" src="assets/img/pote-doce-de-leite.webp" width="40" height="48" alt=""><span class="seletor__n" aria-hidden="true">05</span><span class="seletor__nome">Doce de leite</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="cacau" style="--c:#94705E"><img class="seletor__pote" src="assets/img/pote-cacau.svg" width="40" height="48" alt=""><span class="seletor__n" aria-hidden="true">06</span><span class="seletor__nome">Cacau</span></button>
 <!-- seletor:fim -->
     </div>
     <p class="seletor__aviso" role="status" id="seletor-aviso"></p>
   </div>
+  <button class="hero__pausa" type="button" aria-pressed="false" data-qa-so-js hidden><span class="sr">Pausar animação</span><i aria-hidden="true"></i></button>
 </section>
 
-<!-- 2. Catálogo -->
+<!-- 2. Monte seu pote -->
+<section class="pote-sec" id="como-pedir" aria-labelledby="pedir-titulo">
+  <div class="sec__cab" data-reveal>
+    <p class="rotulo"><span class="rotulo__n">02</span> Monte seu pote</p>
+    <h2 id="pedir-titulo">Seu pote em três passos</h2>
+  </div>
+  <ol class="passos">
+    <li data-reveal><span class="passos__n">01</span><h3>Escolha os sabores</h3><p>Até 2 no pote de 500 ml, até 3 no de 1 L. Pode misturar clássicos, frutas e especiais.</p></li>
+    <li data-reveal><span class="passos__n">02</span><h3>Toque em pedir</h3><p>A mensagem já vai pronta no WhatsApp, com tamanho e sabores.</p></li>
+    <li data-reveal><span class="passos__n">03</span><h3>Retire ou receba</h3><p>Retire sem fila ou receba no bairro, em caixa térmica, em até 40 min.</p></li>
+  </ol>
+  <form class="montador" id="montador" data-reveal onsubmit="return false">
+    <fieldset class="montador__tamanhos">
+      <legend>Tamanho do pote</legend>
+      <label class="tamanho"><input type="radio" name="tamanho" value="500" checked><span><b>500 ml</b> até 2 sabores <em>R$ 42</em></span></label>
+      <label class="tamanho"><input type="radio" name="tamanho" value="1000"><span><b>1 litro</b> até 3 sabores <em>R$ 74</em></span></label>
+    </fieldset>
+    <div class="montador__escolhas">
+      <p class="montador__status" role="status" id="montador-status" data-qa-so-js></p>
+      <p class="montador__titulo">Seus sabores <span id="montador-conta">(0 de 2)</span></p>
+      <ul class="montador__lista" id="montador-lista" aria-live="polite"></ul>
+      <p class="montador__vazio" id="montador-vazio">Toque em um sabor do catálogo logo abaixo e em “Adicionar ao meu pote”. Com um especial, o pote fica R$ 6 mais caro.</p>
+      <div class="montador__fim">
+        <p class="montador__total">Total <b id="montador-total">R$ 42</b></p>
+        <a class="btn btn--cheio" id="montador-cta" href="#sabores">Escolher sabores</a>
+      </div>
+      <p class="aviso-demo">Demonstração: nenhum pedido é enviado de verdade; o número é fictício.</p>
+    </div>
+  </form>
+</section>
+
+<!-- 3. Catálogo -->
 <section class="catalogo" id="sabores" aria-labelledby="sabores-titulo">
   <div class="catalogo__cab" data-reveal>
-    <p class="rotulo"><span class="rotulo__n">02</span> Vitrine de hoje · 18 sabores</p>
+    <p class="rotulo"><span class="rotulo__n">03</span> Vitrine de hoje · 18 sabores</p>
     <h2 id="sabores-titulo">Dezoito sabores, uma vitrine que muda com a estação</h2>
     <p class="catalogo__lead">Clássicos de base de leite, frutas em sorbet e especiais da casa. Toque em um sabor para ver ingredientes, origem e safra.</p>
   </div>
@@ -137,7 +178,7 @@
     </li>
     <li class="cartao" data-id="doce-de-leite" data-grupo="classico" data-selos="" style="--bg:#F6E8D9;--scoop:#E4BF94;--deep:#55371C" data-reveal>
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
-        <img class="cartao__pote" src="assets/img/pote-doce-de-leite.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <img class="cartao__pote" src="assets/img/pote-doce-de-leite.webp" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">04</span> Clássico</span>
         <span class="cartao__nome">Doce de leite &amp; flor de sal</span>
         <span class="cartao__nota">Doce de leite de tacho, cozido devagar por 6 horas.</span>
@@ -290,37 +331,6 @@
 <!-- catalogo:fim -->
   </ul>
   <p class="catalogo__vazio" id="catalogo-vazio" hidden>Nenhum sabor com esse filtro hoje. <button type="button" class="link" data-filtro="todos">Ver todos</button></p>
-</section>
-
-<!-- 3. Monte seu pote -->
-<section class="pote-sec" id="como-pedir" aria-labelledby="pedir-titulo">
-  <div class="sec__cab" data-reveal>
-    <p class="rotulo"><span class="rotulo__n">03</span> Monte seu pote</p>
-    <h2 id="pedir-titulo">Seu pote em três passos</h2>
-  </div>
-  <ol class="passos">
-    <li data-reveal><span class="passos__n">01</span><h3>Escolha os sabores</h3><p>Até 2 no pote de 500 ml, até 3 no de 1 L. Pode misturar clássicos, frutas e especiais.</p></li>
-    <li data-reveal><span class="passos__n">02</span><h3>Toque em pedir</h3><p>A mensagem já vai pronta no WhatsApp, com tamanho e sabores.</p></li>
-    <li data-reveal><span class="passos__n">03</span><h3>Retire ou receba</h3><p>Retire sem fila ou receba no bairro, em caixa térmica, em até 40 min.</p></li>
-  </ol>
-  <form class="montador" id="montador" data-reveal onsubmit="return false">
-    <fieldset class="montador__tamanhos">
-      <legend>Tamanho do pote</legend>
-      <label class="tamanho"><input type="radio" name="tamanho" value="500" checked><span><b>500 ml</b> até 2 sabores <em>R$ 42</em></span></label>
-      <label class="tamanho"><input type="radio" name="tamanho" value="1000"><span><b>1 litro</b> até 3 sabores <em>R$ 74</em></span></label>
-    </fieldset>
-    <div class="montador__escolhas">
-      <p class="montador__status" role="status" id="montador-status" data-qa-so-js></p>
-      <p class="montador__titulo">Seus sabores <span id="montador-conta">(0 de 2)</span></p>
-      <ul class="montador__lista" id="montador-lista" aria-live="polite"></ul>
-      <p class="montador__vazio" id="montador-vazio">Toque em um sabor do catálogo acima e em “Adicionar ao meu pote”. Com um especial, o pote fica R$ 6 mais caro.</p>
-      <div class="montador__fim">
-        <p class="montador__total">Total <b id="montador-total">R$ 42</b></p>
-        <a class="btn btn--cheio" id="montador-cta" href="#sabores">Escolher sabores</a>
-      </div>
-      <p class="aviso-demo">Demonstração: nenhum pedido é enviado de verdade; o número é fictício.</p>
-    </div>
-  </form>
 </section>
 
 <!-- 4. Feito aqui (seção calma) -->

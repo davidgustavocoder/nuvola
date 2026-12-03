@@ -24,17 +24,18 @@ Botões: hover sobe 2 px; foco `outline 3px` na cor `deep`/`ink` com offset 3 px
 ## Movimento
 - Tokens: `--dur-1 .2s` (micro), `--dur-2 .45s` (troca), `--dur-3 .7s` (revelação), stagger 90 ms, `--ease cubic-bezier(.2,.7,.1,1)`.
 - Base: entrada do hero ≤ 1,1 s (título → pote → subtítulo/CTA → seletor); `data-reveal` por seção; microinterações com hover e foco.
-- Só transform/opacity. Sem bibliotecas. Movimento reduzido: troca direta, sem entrada, conteúdo completo.
+- Só transform/opacity, com exceções pedidas pelo David na rodada 1: `filter: blur(3px) brightness(.9)` nos outros cartões do mesmo grupo ao destacar um (hover só em `hover:hover` + `pointer:fine`; mesmo destaque no foco de teclado; 250 ms) e `drop-shadow` estático no pote do hero. Sem bibliotecas. Movimento reduzido: troca direta, sem entrada, conteúdo completo.
 
 ### Efeito principal: Troca de sabor que muda a cena (R1)
 - Função: mostrar que cada sabor tem identidade própria e levar o visitante direto ao pedido do sabor que ele escolheu.
 - Gatilho: clique/toque ou setas no seletor (radiogroup).
-- Quadros: início = cena do sabor A estável → meio (≤ 300 ms) = pote A sai (opacity/translateY), fundo B entra por cima em opacity, nome gigante troca → fim (≤ 600 ms) = pote B assentado, nome, nota, preço e CTA de B.
-- Camadas: movem fundo (2 camadas em opacity), pote (2 imgs), palavra gigante; estáveis: navegação, título h1, CTA (posição), seletor.
+- Quadros (rodada 1, pedido do David — referência: efeito de tênis do 21st.dev / Growth Supplements): início = cena A estável → 0–380 ms = pote A sai para a esquerda girando (-16°, escala .86, some no fim), ingredientes A saem, palavra gigante sobe → 160–920 ms = pote B entra da direita (+14°, escala .9) com assentamento elástico, fundo B em opacity, ingredientes B entram em cascata, selo de preço gira para -12° a partir de 380 ms → fim ≈ 920 ms = cena B completa. Exceção registrada: passa dos 600 ms da ficha original por pedido explícito do David; dados e CTA trocam já no início.
+- Camadas: movem fundo (2 camadas em opacity), pote (2 imgs), palavra gigante, 3 ingredientes flutuantes (sprite `assets/img/ingredientes.svg`), selo inclinado de preço, mini-potes no seletor; estáveis: navegação, título h1, CTA (posição), seletor.
 - Interrupção: a última seleção vence (contador de pedido); a imagem anterior fica até a nova estar decodificada; erro mantém a cena exibida e marca `data-erro` + aviso em `role=status`.
 - Versões: desktop (palavra gigante, entrada com leve escala) · toque (sem palavra gigante, pote menor, seletor 3×2) · reduzido (troca direta).
 - Propriedades animadas: transform, opacity. Cor do texto troca sem animação.
-- Asset: pote SVG por sabor (~2,5 KB, gerado de js/sabores.js) · alternativa leve: o mesmo · pôster de falha: a cena anterior inteira.
+- Flutuação contínua (rodada 1): pote (4,2 s), sombra e ingredientes (5 s, defasados) em transform; parallax leve pelo ponteiro só em desktop com ponteiro fino. Botão de pausa (WCAG 2.2.2), pausa fora da tela e com a aba oculta; some com movimento reduzido.
+- Asset: pote SVG por sabor (~2,5 KB, gerado de js/sabores.js); Doce de leite usa a foto do David recortada (`pote-doce-de-leite.webp`, ~50 KB, `scripts/recortar-foto.mjs`), só nele, por decisão dele · alternativa leve: o mesmo · pôster de falha: a cena anterior inteira.
 - Validação: quadros 0/150/300/600 ms; casos atrasada, quebrada, três toques rápidos e rápidos terminando em quebrada (qa-e-evidencias.md).
 
 ## Evitar
