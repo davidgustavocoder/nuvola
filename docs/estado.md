@@ -9,7 +9,7 @@ Porta: 5510
 - Equipe: sem agentes lp-*; papéis executados pelo Diretor; revisão dupla com subagentes general-purpose.
 
 ## Etapa atual
-5 — revisão dupla (subagentes independentes) em andamento.
+6 — preview apresentado ao David; aguardando a 1ª rodada de revisão (contrato: 2).
 
 ## Feito
 - Etapa 3: direção A escolhida pelo David (com acabamento tipográfico/catálogo editorial da B; refs. de princípio Dondoli, La Cremeria de Cádiz, Messina). Direções e capturas guardadas em direcoes/ e docs/direcoes-capturas/.
@@ -17,7 +17,7 @@ Porta: 5510
 - Geradores: scripts/gerar-potes.mjs (SVG por sabor), scripts/gerar-html.mjs (seletor + catálogo estáticos), scripts/gerar-og.mjs.
 
 ## Pendências
-- Consolidar docs/qa.md após os pareceres; corrigir críticos/importantes; QA de novo.
+- Acabamento: ilustrações de ingredientes e potes mais diferenciados (proposto ao David).
 
 ## Próximo passo
 Etapa 6: apresentar o preview (http://localhost:5510) ao David.
