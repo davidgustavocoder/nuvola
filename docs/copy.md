@@ -25,7 +25,7 @@ Tom: leve, sensorial, frases curtas; "você". Sem exclamações em série.
 | doce-de-leite | Doce de leite & flor de sal | Doce de leite de tacho, cozido devagar por 6 horas. | cremoso |
 | cacau | Cacau 70% | Chocolate amargo de origem, intenso e sedoso. | cremoso · vegano |
 
-## 2. Como encomendar — "Como eu peço?"
+## 2. Monte seu pote (como encomendar) — "Como eu peço?"
 - Título: Seu pote em três passos
 - 1 Escolha até 3 sabores (2 no pote de 500 ml).
 - 2 Toque em pedir: a mensagem já vai pronta no WhatsApp.
@@ -34,7 +34,9 @@ Tom: leve, sensorial, frases curtas; "você". Sem exclamações em série.
 
 ## 3. Catálogo — "O que mais tem?"
 - Título: Dezoito sabores, uma vitrine que muda com a estação
-- Filtros: Todos · Frutas · Cremosos · Veganos · Zero açúcar · Da estação
+- Organização (David, 2026-12-03): Clássicos · Frutas · Especiais, cada um com ingredientes e origem/safra.
+- Filtros: Todos · Clássicos · Frutas · Especiais · Veganos · Zero açúcar · Da estação
+- Fonte dos 18 sabores (nome, nota, ingredientes, origem): site/js/sabores.js (a tabela abaixo é o rascunho original).
 - Detalhe (gaveta): nome, nota, ingredientes, selos, "Adicionar ao pedido" (monta a mensagem), "Fechar".
 - Estado vazio: Nenhum sabor com esse filtro hoje. Veja todos.
 
@@ -68,7 +70,7 @@ Sabores 7–18:
 ## 6. FAQ + CTA final
 - P: Chega derretido? R: Não. Vai em caixa térmica com gelo seco e chega em até 40 min no bairro. Em casa, guarde no congelador e deixe 5 min fora antes de servir.
 - P: Quanto tempo dura no congelador? R: Até 30 dias fechado. Depois de aberto, o ideal é consumir em 7 dias.
-- P: Tem opção vegana e sem açúcar? R: Sim. Seis sabores veganos e dois zero açúcar, marcados no catálogo.
+- P: Tem opção vegana e sem açúcar? R: Sim. Oito sabores veganos e dois zero açúcar, marcados no catálogo.
 - P: Qual a área de entrega? R: Até 4 km da loja. Fora disso, retire sem fila no balcão.
 - P: Posso encomendar para festa? R: Sim. Para mais de 5 litros, peça com 48 h de antecedência pelo WhatsApp.
 - CTA final: **Qual sabor vai hoje?** · botão: Montar meu pote no WhatsApp
