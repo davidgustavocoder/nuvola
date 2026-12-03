@@ -47,7 +47,7 @@ h3 { font-family: var(--f-d); font-weight: 500; font-variation-settings: 'SOFT' 
 .menu a { text-decoration: none; padding: var(--s3) 0; opacity: .85; }
 .menu a:hover { opacity: 1; text-decoration: underline; }
 .topo__wa { margin-left: auto; min-height: 44px; padding: 0 var(--s4); font-size: 15px; }
-.topo__menu { width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
+.topo__menu { flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
 .topo__menu i, .topo__menu i::before { display: block; width: 20px; height: 2px; background: currentColor; transition: transform var(--dur-1) var(--ease); }
 .topo__menu i::before { content: ''; transform: translateY(6px); }
 .topo__menu[aria-expanded='true'] i { transform: translateY(3px) rotate(45deg); }
