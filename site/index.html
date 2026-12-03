@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lp-projeto" content="lp-gelateria">
+<title>Nuvola Gelato Artesanal · Potes por encomenda (demo)</title>
+<meta name="description" content="Gelato feito todo dia em pequenos lotes, com fruta da estação. Escolha os sabores, monte seu pote de 500 ml ou 1 L e peça pelo WhatsApp. Site de demonstração.">
+<meta name="theme-color" content="#E3ECD7">
+<link rel="canonical" href="https://nuvola-demo.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuvola Gelato Artesanal (demo)">
+<meta property="og:description" content="Escolha um sabor. O resto a gente leva gelado. Potes de 500 ml e 1 L por encomenda no WhatsApp.">
+<meta property="og:image" content="https://nuvola-demo.netlify.app/og-image.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght,SOFT@9..144,300..600,100&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/pote-pistache.svg" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Movimento só com JS e sem preferência por movimento reduzido. Rede de segurança: se o main.js não confirmar em 2,5 s, tudo aparece.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('mov');
+    setTimeout(function () { if (!window.__nuvolaOk) document.documentElement.classList.remove('mov'); }, 2500);
+  }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"IceCreamShop","name":"Nuvola Gelato Artesanal (demonstração)","description":"Gelateria fictícia criada como demonstração de portfólio.","servesCuisine":"Gelato","priceRange":"R$ 42–80","address":{"@type":"PostalAddress","streetAddress":"Rua das Amoreiras, 210 (fictício)","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"},"openingHours":"Tu-Su 12:00-22:00"}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <a class="logo" href="#inicio" aria-label="Nuvola, início">nuvola</a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#sabores">Sabores</a><a href="#como-pedir">Como pedir</a><a href="#a-casa">A casa</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="btn btn--linha topo__wa" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">WhatsApp <small>demo</small></a>
+  <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Abrir menu</span><i aria-hidden="true"></i></button>
+</header>
+
+<main id="conteudo">
+<!-- 1. Hero: vitrine de variantes (R1) -->
+<section class="hero" id="inicio" aria-labelledby="hero-titulo" style="--bg:#E3ECD7;--deep:#2F3B26">
+  <div class="hero__fundo" aria-hidden="true"><i class="hero__camada" data-camada="a" data-ativa style="background:#E3ECD7"></i><i class="hero__camada" data-camada="b"></i></div>
+  <p class="hero__palavra" aria-hidden="true"><span>Pistache</span></p>
+  <div class="hero__grade">
+    <div class="hero__texto">
+      <p class="rotulo" data-entra="1">Gelato artesanal · feito hoje</p>
+      <h1 id="hero-titulo" data-entra="1">Escolha um sabor. O resto a gente leva gelado.</h1>
+      <p class="hero__sub" data-entra="3">Seis sabores em destaque hoje. Toque para provar com os olhos e peça o pote pelo WhatsApp.</p>
+      <div class="hero__sabor" data-entra="3">
+        <p class="hero__num"><span data-v="num">01</span> / 06 · <span data-v="grupo">Clássico</span></p>
+        <p class="hero__nome" data-v="nome">Pistache siciliano</p>
+        <p class="hero__nota" data-v="nota">Pasta pura de pistache tostado, um toque de flor de sal.</p>
+        <p class="hero__preco">Pote 500 ml · <b data-v="preco">R$ 42</b> <span class="hero__ou">ou 1 L · R$ 74</span></p>
+      </div>
+      <div class="hero__acoes" data-entra="3">
+        <a class="btn btn--cheio" data-cta data-v="cta" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Pistache%20siciliano.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">Pedir pote de <span data-v="curto">Pistache</span></a>
+        <a class="btn btn--linha" href="#sabores">Ver os 18 sabores</a>
+      </div>
+      <p class="aviso-demo" data-entra="3">Demonstração: o número de WhatsApp é fictício.</p>
+    </div>
+    <div class="hero__produto" data-entra="2">
+      <img class="hero__pote" data-pote="a" src="assets/img/pote-pistache.svg" width="400" height="480" alt="Pote de gelato sabor Pistache siciliano" fetchpriority="high" decoding="async">
+      <img class="hero__pote" data-pote="b" src="data:," width="400" height="480" alt="" aria-hidden="true" hidden>
+    </div>
+  </div>
+  <div class="seletor" data-entra="4">
+    <div class="seletor__grupo" role="radiogroup" aria-label="Sabores em destaque" id="seletor">
+<!-- seletor:inicio -->
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-id="pistache" style="--c:#B7CE97"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">01</span><span class="seletor__nome">Pistache</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="morango" style="--c:#F1AAB4"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">02</span><span class="seletor__nome">Morango</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="maracuja" style="--c:#F3D37C"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">03</span><span class="seletor__nome">Maracujá</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="mirtilo" style="--c:#C4BCE6"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">04</span><span class="seletor__nome">Mirtilo</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="doce-de-leite" style="--c:#E4BF94"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">05</span><span class="seletor__nome">Doce de leite</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-id="cacau" style="--c:#94705E"><i aria-hidden="true"></i><span class="seletor__n" aria-hidden="true">06</span><span class="seletor__nome">Cacau</span></button>
+<!-- seletor:fim -->
+    </div>
+    <p class="seletor__aviso" role="status" id="seletor-aviso"></p>
+  </div>
+</section>
+
+<!-- 2. Monte seu pote -->
+<section class="pote-sec" id="como-pedir" aria-labelledby="pedir-titulo">
+  <div class="sec__cab" data-reveal>
+    <p class="rotulo">Como pedir</p>
+    <h2 id="pedir-titulo">Seu pote em três passos</h2>
+  </div>
+  <ol class="passos">
+    <li data-reveal><span class="passos__n">01</span><h3>Escolha os sabores</h3><p>Até 2 no pote de 500 ml, até 3 no de 1 L. Pode misturar clássicos, frutas e especiais.</p></li>
+    <li data-reveal><span class="passos__n">02</span><h3>Toque em pedir</h3><p>A mensagem já vai pronta no WhatsApp, com tamanho e sabores.</p></li>
+    <li data-reveal><span class="passos__n">03</span><h3>Retire ou receba</h3><p>Retire sem fila ou receba no bairro, em caixa térmica, em até 40 min.</p></li>
+  </ol>
+  <form class="montador" id="montador" data-reveal onsubmit="return false">
+    <fieldset class="montador__tamanhos">
+      <legend>Tamanho do pote</legend>
+      <label class="tamanho"><input type="radio" name="tamanho" value="500" checked><span><b>500 ml</b> até 2 sabores <em>R$ 42</em></span></label>
+      <label class="tamanho"><input type="radio" name="tamanho" value="1000"><span><b>1 litro</b> até 3 sabores <em>R$ 74</em></span></label>
+    </fieldset>
+    <div class="montador__escolhas">
+      <p class="montador__titulo">Seus sabores <span id="montador-conta" data-qa-so-js></span></p>
+      <ul class="montador__lista" id="montador-lista" aria-live="polite"></ul>
+      <p class="montador__vazio" id="montador-vazio">Escolha no catálogo abaixo ou toque em um sabor no topo da página. Especiais custam R$ 6 a mais.</p>
+      <div class="montador__fim">
+        <p class="montador__total">Total <b id="montador-total">R$ 42</b></p>
+        <a class="btn btn--cheio" id="montador-cta" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote%20de%20500%20ml.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">Enviar pedido no WhatsApp</a>
+      </div>
+      <p class="aviso-demo">Demonstração: nenhum pedido é enviado de verdade; o número é fictício.</p>
+    </div>
+  </form>
+</section>
+
+<!-- 3. Catálogo -->
+<section class="catalogo" id="sabores" aria-labelledby="sabores-titulo">
+  <div class="catalogo__cab" data-reveal>
+    <p class="rotulo">Vitrine de hoje · 18 sabores</p>
+    <h2 id="sabores-titulo">Dezoito sabores, uma vitrine que muda com a estação</h2>
+    <p class="catalogo__lead">Clássicos de base de leite, frutas em sorbet e especiais da casa. Toque em um sabor para ver ingredientes, origem e safra.</p>
+  </div>
+  <div class="filtros" role="group" aria-label="Filtrar sabores" data-reveal>
+    <button type="button" class="pilula" aria-pressed="true" data-filtro="todos">Todos</button>
+    <button type="button" class="pilula" aria-pressed="false" data-filtro="classico">Clássicos</button>
+    <button type="button" class="pilula" aria-pressed="false" data-filtro="fruta">Frutas</button>
+    <button type="button" class="pilula" aria-pressed="false" data-filtro="especial">Especiais</button>
+    <button type="button" class="pilula" aria-pressed="false" data-filtro="vegano">Veganos</button>
+    <button type="button" class="pilula" aria-pressed="false" data-filtro="zero">Zero açúcar</button>
+    <button type="button" class="pilula" aria-pressed="false" data-filtro="estacao">Da estação</button>
+  </div>
+  <p class="catalogo__conta" id="catalogo-conta" role="status">18 sabores</p>
+  <ul class="grade" id="grade">
+<!-- catalogo:inicio -->
+    <li class="grade__grupo" data-cab="classico" data-reveal><h3>Clássicos</h3><p>Base de leite fresco e nata. Receitas que não saem da vitrine.</p></li>
+    <li class="cartao" data-id="fior-di-latte" data-grupo="classico" data-selos="" style="--bg:#F4EFE6;--scoop:#F1E6CF;--deep:#4A3F33" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-fior-di-latte.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">01</span> Clássico</span>
+        <span class="cartao__nome">Fior di latte</span>
+        <span class="cartao__nota">Leite fresco, nata e nada mais. O gelato em estado puro.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="pistache" data-grupo="classico" data-selos="" style="--bg:#E3ECD7;--scoop:#B7CE97;--deep:#2F3B26" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-pistache.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">02</span> Clássico</span>
+        <span class="cartao__nome">Pistache siciliano</span>
+        <span class="cartao__nota">Pasta pura de pistache tostado, um toque de flor de sal.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="avela" data-grupo="classico" data-selos="" style="--bg:#EFE4D8;--scoop:#C9A27E;--deep:#4A321F" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-avela.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">03</span> Clássico</span>
+        <span class="cartao__nome">Avelã piemontesa</span>
+        <span class="cartao__nota">Avelã tostada, textura de seda e final amanteigado.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="doce-de-leite" data-grupo="classico" data-selos="" style="--bg:#F6E8D9;--scoop:#E4BF94;--deep:#55371C" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-doce-de-leite.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">04</span> Clássico</span>
+        <span class="cartao__nome">Doce de leite &amp; flor de sal</span>
+        <span class="cartao__nota">Doce de leite de tacho, cozido devagar por 6 horas.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="cacau" data-grupo="classico" data-selos="vegano" style="--bg:#ECE1DA;--scoop:#94705E;--deep:#3A2419" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-cacau.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">05</span> Clássico</span>
+        <span class="cartao__nome">Cacau 70%</span>
+        <span class="cartao__nota">Chocolate amargo de origem, intenso e sedoso.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="cafe" data-grupo="classico" data-selos="" style="--bg:#EDE3DA;--scoop:#B48F74;--deep:#43301F" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-cafe.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">06</span> Clássico</span>
+        <span class="cartao__nome">Café coado</span>
+        <span class="cartao__nota">Café especial passado na hora, notas de caramelo.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="grade__grupo" data-cab="fruta" data-reveal><h3>Frutas</h3><p>Sorbets e frutas no ponto, conforme a safra.</p></li>
+    <li class="cartao" data-id="morango" data-grupo="fruta" data-selos="vegano estacao" style="--bg:#F9E1E3;--scoop:#F1AAB4;--deep:#5E2536" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-morango.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">07</span> Fruta</span>
+        <span class="cartao__nome">Morango &amp; manjericão</span>
+        <span class="cartao__nota">Morango maduro com manjericão da horta. Fresco e vivo.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span><span class="selo selo--estacao">Da estação</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="maracuja" data-grupo="fruta" data-selos="vegano" style="--bg:#FBF0CD;--scoop:#F3D37C;--deep:#4F3D0C" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-maracuja.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">08</span> Fruta</span>
+        <span class="cartao__nome">Maracujá azedinho</span>
+        <span class="cartao__nota">Sorbet de polpa inteira, com sementes crocantes.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="limao" data-grupo="fruta" data-selos="vegano" style="--bg:#F5F4D6;--scoop:#EBE89E;--deep:#45431A" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-limao.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">09</span> Fruta</span>
+        <span class="cartao__nome">Limão siciliano</span>
+        <span class="cartao__nota">Sorbet cítrico com raspas. Limpa o paladar.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="manga" data-grupo="fruta" data-selos="vegano estacao" style="--bg:#FCE7D3;--scoop:#F6BE8A;--deep:#5A3214" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-manga.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">10</span> Fruta</span>
+        <span class="cartao__nome">Manga &amp; pimenta rosa</span>
+        <span class="cartao__nota">Manga palmer com um perfume leve de pimenta rosa.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span><span class="selo selo--estacao">Da estação</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="mirtilo" data-grupo="fruta" data-selos="" style="--bg:#E7E4F5;--scoop:#C4BCE6;--deep:#332C5E" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-mirtilo.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">11</span> Fruta</span>
+        <span class="cartao__nome">Mirtilo &amp; iogurte</span>
+        <span class="cartao__nota">Iogurte cremoso com calda de mirtilo em veios.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="morango-zero" data-grupo="fruta" data-selos="vegano zero" style="--bg:#FBE6E6;--scoop:#F2B7B9;--deep:#5C2A30" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-morango-zero.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">12</span> Fruta</span>
+        <span class="cartao__nome">Morango zero açúcar</span>
+        <span class="cartao__nota">Sorbet de morango sem adição de açúcar.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span><span class="selo selo--zero">Zero açúcar</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="grade__grupo" data-cab="especial" data-reveal><h3>Especiais</h3><p>Criações da casa. Acrescentam R$ 6 ao pote.</p></li>
+    <li class="cartao" data-id="goiaba-queijo" data-grupo="especial" data-selos="" style="--bg:#F8E2DE;--scoop:#F1DCC4;--deep:#5A2228" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-goiaba-queijo.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">13</span> Especial · +R$ 6</span>
+        <span class="cartao__nome">Goiaba &amp; queijo</span>
+        <span class="cartao__nota">Romeu e Julieta em veios: cremoso e salgadinho.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="cheesecake" data-grupo="especial" data-selos="" style="--bg:#F3E3EC;--scoop:#EFD3DF;--deep:#4D2238" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-cheesecake.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">14</span> Especial · +R$ 6</span>
+        <span class="cartao__nome">Cheesecake de frutas vermelhas</span>
+        <span class="cartao__nota">Base de cream cheese, calda de amora e biscoito.</span>
+        <span class="selos"></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="matcha" data-grupo="especial" data-selos="estacao" style="--bg:#E1EBDB;--scoop:#A9C48A;--deep:#2E3D22" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-matcha.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">15</span> Especial · +R$ 6</span>
+        <span class="cartao__nome">Matcha</span>
+        <span class="cartao__nota">Chá verde japonês, amargor delicado.</span>
+        <span class="selos"><span class="selo selo--estacao">Da estação</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="coco" data-grupo="especial" data-selos="vegano" style="--bg:#F2ECE3;--scoop:#E9DCC6;--deep:#45382A" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-coco.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">16</span> Especial · +R$ 6</span>
+        <span class="cartao__nome">Coco queimado</span>
+        <span class="cartao__nota">Coco tostado no forno com leite de coco.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="banana" data-grupo="especial" data-selos="estacao" style="--bg:#F7EBD3;--scoop:#EED39F;--deep:#4D3718" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-banana.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">17</span> Especial · +R$ 6</span>
+        <span class="cartao__nome">Banana assada &amp; canela</span>
+        <span class="cartao__nota">Banana assada com canela do Ceilão.</span>
+        <span class="selos"><span class="selo selo--estacao">Da estação</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+    <li class="cartao" data-id="cacau-zero" data-grupo="especial" data-selos="vegano zero" style="--bg:#E9E0DC;--scoop:#8A6A5C;--deep:#36231B" data-reveal>
+      <button type="button" class="cartao__btn" aria-haspopup="dialog">
+        <img class="cartao__pote" src="assets/img/pote-cacau-zero.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+        <span class="cartao__meta"><span class="cartao__n">18</span> Especial · +R$ 6</span>
+        <span class="cartao__nome">Cacau zero açúcar</span>
+        <span class="cartao__nota">Cacau intenso adoçado com eritritol.</span>
+        <span class="selos"><span class="selo selo--vegano">Vegano</span><span class="selo selo--zero">Zero açúcar</span></span>
+        <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
+      </button>
+    </li>
+<!-- catalogo:fim -->
+  </ul>
+  <p class="catalogo__vazio" id="catalogo-vazio" hidden>Nenhum sabor com esse filtro hoje. <button type="button" class="link" data-filtro="todos">Ver todos</button></p>
+</section>
+
+<!-- 4. Feito aqui (seção calma) -->
+<section class="casa" id="a-casa" aria-labelledby="casa-titulo">
+  <div class="casa__texto" data-reveal>
+    <p class="rotulo">Feito aqui</p>
+    <h2 id="casa-titulo">Pequenos lotes. Nada de estoque.</h2>
+    <p>Toda manhã a vitrine recomeça. Batemos poucas cubas, só com o que a feira trouxe, e o que sobra vira sobremesa da equipe. O pistache vem de Bronte, o cacau do sul da Bahia, o morango de Atibaia: cada sabor diz de onde veio.</p>
+  </div>
+  <dl class="casa__numeros">
+    <div data-reveal><dt>A primeira cuba sai da máquina</dt><dd>06h</dd></div>
+    <div data-reveal><dt>Por lote, no máximo</dt><dd>12 kg</dd></div>
+    <div data-reveal><dt>Corante ou aroma artificial</dt><dd>0</dd></div>
+  </dl>
+  <div class="estacao" data-reveal>
+    <h3>Na vitrine desta estação</h3>
+    <ul>
+      <li><b>Manga & pimenta rosa</b><span>out — jan</span></li>
+      <li><b>Morango & manjericão</b><span>mai — nov</span></li>
+      <li><b>Matcha</b><span>jun — nov</span></li>
+      <li><b>Banana assada & canela</b><span>o ano todo, se a feira deixar</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Quem provou -->
+<section class="provas" aria-labelledby="provas-titulo">
+  <div class="provas__nota" data-reveal>
+    <p class="provas__num">4,9</p>
+    <h2 id="provas-titulo">de 612 avaliações <span>(números de demonstração)</span></h2>
+  </div>
+  <ul class="provas__lista">
+    <li data-reveal><blockquote><p>“Pedi o pote de 1 L para o aniversário da minha filha e chegou firme, mesmo no calor.”</p><footer>Marina · Pinheiros</footer></blockquote></li>
+    <li data-reveal><blockquote><p>“Finalmente um zero açúcar que não parece remédio. O de cacau é absurdo.”</p><footer>Rafael · Vila Madalena</footer></blockquote></li>
+    <li data-reveal><blockquote><p>“O pistache tem gosto de pistache de verdade. Virou ritual de domingo.”</p><footer>Lúcia · Perdizes</footer></blockquote></li>
+  </ul>
+</section>
+
+<!-- 6. FAQ + CTA final -->
+<section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+  <div class="sec__cab" data-reveal><p class="rotulo">Dúvidas</p><h2 id="duvidas-titulo">Antes de pedir</h2></div>
+  <div class="faq">
+    <details data-reveal><summary>Chega derretido?</summary><div><p>Não. Vai em caixa térmica com gelo seco e chega em até 40 min no bairro. Em casa, guarde no congelador e deixe 5 min fora antes de servir.</p></div></details>
+    <details data-reveal><summary>Quanto tempo dura no congelador?</summary><div><p>Até 30 dias fechado. Depois de aberto, o ideal é consumir em 7 dias.</p></div></details>
+    <details data-reveal><summary>Tem opção vegana e sem açúcar?</summary><div><p>Sim. Oito sabores veganos e dois zero açúcar, marcados no catálogo. Use os filtros para ver só eles.</p></div></details>
+    <details data-reveal><summary>Qual a área de entrega?</summary><div><p>Até 4 km da loja. Fora disso, retire sem fila no balcão.</p></div></details>
+    <details data-reveal><summary>Posso encomendar para festa?</summary><div><p>Sim. Para mais de 5 litros, peça com 48 h de antecedência pelo WhatsApp.</p></div></details>
+  </div>
+  <div class="final" data-reveal>
+    <p class="final__titulo">Qual sabor vai hoje?</p>
+    <a class="btn btn--cheio" href="#como-pedir">Montar meu pote</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p class="logo">nuvola</p>
+  <p>Rua das Amoreiras, 210 · São Paulo · Ter a dom, 12h–22h</p>
+  <p class="rodape__demo"><b>Site de demonstração.</b> Marca, endereço, telefone, preços e avaliações são fictícios.</p>
+</footer>
+
+<div class="barra-pote" id="barra-pote" data-qa-so-js hidden>
+  <p><b>Meu pote</b> <span id="barra-conta"></span></p>
+  <a class="btn btn--cheio" href="#como-pedir">Ver pedido</a>
+</div>
+
+<dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome" data-qa-so-js>
+  <div class="detalhe__caixa">
+    <button class="detalhe__fechar" type="button" data-fechar aria-label="Fechar detalhes">×</button>
+    <div class="detalhe__topo"><img id="detalhe-img" src="data:," width="400" height="480" alt=""></div>
+    <div class="detalhe__corpo">
+      <p class="rotulo" id="detalhe-meta"></p>
+      <h3 id="detalhe-nome"></h3>
+      <p class="detalhe__nota" id="detalhe-nota"></p>
+      <ul class="selos" id="detalhe-selos"></ul>
+      <dl class="detalhe__ficha">
+        <div><dt>Ingredientes</dt><dd id="detalhe-ingr"></dd></div>
+        <div><dt>Origem e safra</dt><dd id="detalhe-origem"></dd></div>
+        <div><dt>Pote 500 ml</dt><dd id="detalhe-preco"></dd></div>
+      </dl>
+      <div class="detalhe__acoes">
+        <button type="button" class="btn btn--cheio" id="detalhe-add">Adicionar ao meu pote</button>
+        <a class="btn btn--linha" id="detalhe-wa" href="#">Pedir só este sabor</a>
+      </div>
+      <p class="detalhe__status" role="status" id="detalhe-status"></p>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
