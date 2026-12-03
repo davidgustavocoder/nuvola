@@ -50,7 +50,8 @@ function aplicarCena(s, img) {
   // texto e ação: tudo da mesma variante, no mesmo quadro
   hero.style.setProperty('--bg', s.bg); hero.style.setProperty('--deep', s.deep);
   topo.style.setProperty('--deep', s.deep);
-  if (final) { final.style.setProperty('--bg', s.bg); final.style.setProperty('--deep', s.deep); }
+  if (final) { final.style.setProperty('--bg', s.bg); final.style.setProperty('--deep', s.deep);
+    $('[data-v-final]').href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`); $('[data-v-final-n]').textContent = s.curto; }
   document.querySelector('meta[name="theme-color"]').content = s.bg;
   campo('num').forEach((e) => (e.textContent = String(i + 1).padStart(2, '0')));
   campo('grupo').forEach((e) => (e.textContent = g1[s.grupo]));
@@ -112,22 +113,28 @@ const form = $('#montador'), lista = $('#montador-lista'), vazio = $('#montador-
 const total = $('#montador-total'), ctaPote = $('#montador-cta'), barra = $('#barra-pote'), barraConta = $('#barra-conta');
 const pote = { tamanho: '500', sabores: [] };
 const limite = () => (pote.tamanho === '500' ? 2 : 3);
+const statusPote = $('#montador-status');
 function desenharPote(anuncio) {
   const lim = limite();
-  if (pote.sabores.length > lim) pote.sabores = pote.sabores.slice(0, lim);
+  if (pote.sabores.length > lim) {
+    const fora = pote.sabores.slice(lim).map((id) => porId[id].nome);
+    pote.sabores = pote.sabores.slice(0, lim);
+    anuncio = `O pote de 500 ml leva até 2 sabores: tiramos ${fora.join(' e ')}.`;
+  }
+  statusPote.textContent = anuncio || '';
   lista.innerHTML = pote.sabores.map((id) => { const s = porId[id];
     return `<li style="--c:${s.bg};--d:${s.deep}">${s.nome}<button type="button" data-tirar="${id}" aria-label="Tirar ${s.nome} do pote">×</button></li>`; }).join('');
   vazio.hidden = pote.sabores.length > 0;
   conta.textContent = `(${pote.sabores.length} de ${lim})`;
-  const extra = pote.sabores.filter((id) => porId[id].grupo === 'especial').length * PRECO.especial;
+  const extra = pote.sabores.some((id) => porId[id].grupo === 'especial') ? PRECO.especial : 0;
   const base = pote.tamanho === '500' ? PRECO.p500 : PRECO.p1000;
   total.textContent = real(base + extra);
   const tam = pote.tamanho === '500' ? '500 ml' : '1 litro';
   const nomes = pote.sabores.map((id) => porId[id].nome);
-  ctaPote.href = wa(nomes.length ? `Quero encomendar um pote de ${tam} com: ${nomes.join(', ')}. Total ${real(base + extra)}.` : `Quero encomendar um pote de ${tam}. Ainda vou escolher os sabores.`);
+  ctaPote.href = nomes.length ? wa(`Quero encomendar um pote de ${tam} com: ${nomes.join(', ')}. Total ${real(base + extra)}.`) : '#sabores';
+  ctaPote.textContent = nomes.length ? 'Enviar pedido no WhatsApp' : 'Escolher sabores';
   barraConta.textContent = `${pote.sabores.length} de ${lim} sabores`;
   atualizarBarra();
-  if (anuncio) conta.setAttribute('data-anuncio', anuncio);
 }
 function adicionar(id) {
   if (pote.sabores.includes(id)) return { ok: true, msg: `${porId[id].nome} já está no seu pote.` };
@@ -176,7 +183,7 @@ function abrirDetalhe(id, de) {
   $('#detalhe-selos').innerHTML = s.selos.map((x) => `<li class="selo">${SELOS[x]}</li>`).join('');
   $('#detalhe-ingr').textContent = s.ingredientes;
   $('#detalhe-origem').textContent = s.origem;
-  $('#detalhe-preco').textContent = s.grupo === 'especial' ? `${real(preco500(s))} (especial: +R$ 6 por pote)` : real(preco500(s));
+  $('#detalhe-preco').textContent = s.grupo === 'especial' ? `${real(preco500(s))} (com especial, o pote fica R$ 6 mais caro)` : real(preco500(s));
   $('#detalhe-wa').href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`);
   dStatus.textContent = '';
   dlg.showModal();
