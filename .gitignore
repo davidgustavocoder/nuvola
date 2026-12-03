@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+Thumbs.db
+docs/qa-auto/*
+!docs/qa-auto/v1.0/
+.vscode/*
+!.vscode/extensions.json

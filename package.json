@@ -1,0 +1,15 @@
+{
+  "name": "lp-gelateria",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "serve site -l 5510",
+    "direcoes": "serve direcoes -l 5510",
+    "qa": "node scripts/qa.mjs --projeto lp-gelateria"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "serve": "^14.2.8"
+  }
+}
