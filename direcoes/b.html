@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lp-projeto" content="lp-gelateria">
+<title>Direção B · Cardápio editorial — Nuvola (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF8F3;--ink:#211C18;--mute:#B9AFA4;--rule:#E4DCD1;--c:#E4EDD9;--deep:#33402A;--f-d:'Instrument Serif',Georgia,serif;--f-t:'Instrument Sans',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0}body{font-family:var(--f-t);background:var(--paper);color:var(--ink)}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px clamp(20px,4vw,56px);border-bottom:1px solid var(--rule);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.mast .logo{font-family:var(--f-d);font-size:34px;text-transform:none;letter-spacing:0;text-align:center}
+.mast a:not(.btn){color:inherit}.mast .dir{text-align:right}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;letter-spacing:0;text-transform:none;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px) clamp(20px,4vw,56px);min-height:calc(100svh - 72px)}
+.topo{display:flex;justify-content:space-between;font-size:13px;color:#7A7068;border-bottom:1px solid var(--rule);padding-bottom:12px}
+h1{font-family:var(--f-d);font-weight:400;font-size:clamp(22px,1.8vw,28px);line-height:1.25;margin:22px 0 10px;max-width:30ch}
+h1 i{color:#7A7068}
+.lista{list-style:none;padding:0;margin:8px 0 0}
+.lista button{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:18px;width:100%;padding:6px 0;cursor:pointer;font-family:var(--f-d);font-size:clamp(38px,5vw,76px);line-height:1.02;color:var(--mute);transition:color .35s var(--ease),transform .35s var(--ease)}
+.lista small{font-family:var(--f-t);font-size:13px;color:inherit;min-width:2ch}
+.lista button[aria-checked=true]{color:var(--ink);transform:translateX(10px)}.lista button:hover{color:#6E655D}
+.lista button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.lista button[aria-checked=true] em{display:inline}
+.lista em{display:none;font-style:italic;font-size:.4em;color:#7A7068;align-self:center}
+.prato{position:relative;display:grid;place-items:center}
+.disco{position:absolute;width:min(40vw,560px);aspect-ratio:1;border-radius:50%;background:var(--c);transition:background .6s var(--ease)}
+.produto{position:relative;width:min(30vw,420px);aspect-ratio:400/480}
+.produto svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s var(--ease),transform .55s var(--ease)}
+.produto svg.sai{opacity:0;transform:rotate(-6deg) translateX(-40px)}.produto svg.entra{opacity:0;transform:rotate(6deg) translateX(40px)}
+.ficha{position:absolute;left:0;bottom:0;max-width:30ch;font-size:15px;line-height:1.5}
+.ficha b{display:block;font-family:var(--f-d);font-weight:400;font-size:26px}
+.acao{display:flex;gap:16px;align-items:center;margin-top:28px}.acao a:not(.btn){color:var(--ink)}
+.passos{padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px);background:#fff}
+.passos h2{font-family:var(--f-d);font-weight:400;font-size:clamp(40px,5vw,80px);line-height:1}
+.passos h2 i{color:#7A7068}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--ink)}
+.cols div{padding:20px 24px 0 0}.cols div+div{padding-left:24px;border-left:1px solid var(--rule)}
+.cols b{font-family:var(--f-d);font-weight:400;font-size:64px;display:block;line-height:1}
+.precos{display:flex;gap:40px;margin-top:48px;font-family:var(--f-d);font-size:28px}
+@media (max-width:760px){.mast{grid-template-columns:1fr auto}.mast .esq{display:none}.mast .logo{text-align:left}
+ .hero{grid-template-columns:1fr;gap:6px;padding-top:14px;min-height:auto}.prato{order:-1;height:250px}
+ .disco{width:230px}.produto{width:180px}.ficha{position:static;display:none}
+ h1{margin:12px 0 4px;font-size:20px}.lista button{font-size:31px;padding:4px 0;min-height:44px}.lista em{display:none!important}
+ .acao{margin-top:16px}.cols{grid-template-columns:1fr}.cols div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}.cols div{padding:18px 0}.precos{flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast"><span class="esq">Gelato de pequeno lote · desde 2019 (demo)</span><span class="logo">Nuvola</span><span class="dir"><a class="btn" href="#" data-cta-nav>Pedir no WhatsApp</a></span></header>
+<main>
+<section class="hero" id="hero">
+  <div>
+    <div class="topo"><span>Nº 06 — Vitrine de hoje</span><span>Feito às 06h</span></div>
+    <h1>Escolha um sabor. <i>O resto a gente leva gelado.</i></h1>
+    <ol class="lista" role="radiogroup" aria-label="Sabores em destaque" id="sel"></ol>
+    <div class="acao"><a class="btn" id="cta" data-cta href="#">Pedir pote de&nbsp;<span id="cta-n"></span></a><a href="#passos">Ver os 18 sabores</a></div>
+  </div>
+  <div class="prato">
+    <div class="disco" id="disco" aria-hidden="true"></div>
+    <div class="produto" id="produto"></div>
+    <p class="ficha" aria-live="polite"><b id="nome"></b><span id="nota"></span></p>
+  </div>
+</section>
+<section class="passos" id="passos">
+  <h2>Seu pote <i>em três passos</i></h2>
+  <div class="cols">
+    <div><b>i.</b><p>Escolha até 3 sabores (2 no pote de 500 ml).</p></div>
+    <div><b>ii.</b><p>Toque em pedir: a mensagem já vai pronta no WhatsApp.</p></div>
+    <div><b>iii.</b><p>Retire sem fila ou receba no bairro em caixa térmica, em até 40 min.</p></div>
+  </div>
+  <div class="precos"><span>500 ml — R$ 42</span><span>1 L — R$ 74</span></div>
+</section>
+</main>
+<script type="module">
+import { SABORES, ORDEM, pote, seletor, wa } from './shared.js';
+const $ = (id) => document.getElementById(id);
+$('sel').innerHTML = ORDEM.map((id, i) => `<li><button role="radio" aria-checked="${i === 0}" tabindex="${i ? -1 : 0}" data-id="${id}"><small>0${i + 1}</small>${SABORES[id].curto}<em>${SABORES[id].tags.join(' · ')}</em></button></li>`).join('');
+function cena(id, primeira) {
+  const s = SABORES[id];
+  $('disco').style.background = s.bg; $('nome').textContent = s.nome; $('nota').textContent = s.nota;
+  $('cta-n').textContent = s.curto; $('cta').href = wa(s);
+  const p = $('produto'), velho = p.querySelector('svg');
+  p.insertAdjacentHTML('beforeend', pote(id)); const n = p.lastElementChild;
+  if (velho && !primeira) { n.classList.add('entra'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('entra'))); velho.classList.add('sai'); setTimeout(() => velho.remove(), 550); }
+}
+cena('pistache', true);
+seletor({ raiz: $('sel'), aoTrocar: cena });
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lp-projeto" content="lp-gelateria">
+<title>Direção C · Ficha do lote — Nuvola (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#17182B;--tile:#22243B;--line:#33365A;--txt:#ECE9F5;--mute:#A3A2BE;--c:#E4EDD9;--deep:#33402A;--f-d:'Space Grotesk',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0}body{font-family:var(--f-d);background:var(--night);color:var(--txt)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);font-family:var(--f-m);font-size:13px}
+.logo{font-family:var(--f-d);font-weight:700;font-size:22px;letter-spacing:-.03em}.logo sup{font-family:var(--f-m);font-size:10px;color:var(--mute);margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--c);color:var(--deep);text-decoration:none;font-weight:700;transition:background .5s var(--ease),color .5s}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(96px,auto);gap:10px;padding:8px clamp(16px,3vw,40px) 24px}
+.t{background:var(--tile);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.lab{font-family:var(--f-m);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.titulo{grid-column:span 5;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between}
+h1{font-size:clamp(36px,4.2vw,66px);line-height:.95;letter-spacing:-.04em;font-weight:500;margin:16px 0}
+.titulo p{color:var(--mute);max-width:34ch;line-height:1.5}
+.palco{grid-column:span 7;grid-row:span 4;background:var(--c);border:0;color:var(--deep);transition:background .55s var(--ease),color .55s}
+.palco .lab{color:inherit;opacity:.7}
+.palco .nome{position:absolute;left:20px;bottom:18px;font-size:clamp(28px,3vw,46px);font-weight:700;letter-spacing:-.03em;max-width:12ch;line-height:1}
+.produto{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(30vw,400px);aspect-ratio:400/480}
+.produto svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s var(--ease),transform .45s var(--ease)}
+.produto svg.sai{opacity:0;transform:scale(.9)}.produto svg.entra{opacity:0;transform:scale(1.08)}
+.dado{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between}.dado b{font-size:30px;letter-spacing:-.03em;font-weight:500}
+.nota{grid-column:span 3}.nota p{margin-top:10px;line-height:1.45}
+.sel{grid-column:span 12;display:flex;gap:8px;flex-wrap:wrap;padding:10px}
+.sel button{flex:1 1 0;min-width:96px;min-height:56px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--txt);font-family:var(--f-m);font-size:12px;text-align:left;padding:8px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:background .25s,border-color .25s}
+.sel button i{width:14px;height:14px;border-radius:50%;background:var(--sw);flex:none}
+.sel button[aria-checked=true]{background:#2D3050;border-color:var(--c)}.sel button:focus-visible{outline:2px solid var(--txt);outline-offset:2px}
+.timeline{padding:clamp(64px,9vw,120px) clamp(16px,3vw,40px);background:#F4F2FA;color:var(--night)}
+.timeline h2{font-size:clamp(32px,4vw,58px);letter-spacing:-.04em;font-weight:500}
+.linha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:40px}
+.linha div{border-radius:22px;background:#fff;padding:24px;border:1px solid #E2E0EE}.linha .lab{color:#5F5E80}.linha p{margin-top:28px;font-size:18px;line-height:1.4}
+.preco{display:flex;gap:10px;margin-top:10px}.preco div{flex:1;border-radius:22px;background:var(--night);color:var(--txt);padding:22px 24px;display:flex;justify-content:space-between;align-items:center}.preco b{font-size:28px}
+@media (max-width:900px){.bento{grid-template-columns:repeat(6,1fr)}.titulo{grid-column:span 6;grid-row:auto}.palco{grid-column:span 6;grid-row:auto;min-height:300px;order:-1}.produto{width:200px;right:4%}
+ .dado{grid-column:span 2}.nota{grid-column:span 6}.sel{grid-column:span 6;display:grid;grid-template-columns:repeat(3,1fr)}.sel button{min-width:0}
+ .linha{grid-template-columns:1fr}.preco{flex-direction:column}h1{font-size:34px;margin:8px 0}.titulo p:first-child{display:none}nav .lab{display:none}}
+@media (max-width:420px){.dado{display:none}.nota{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><span class="logo">NUVOLA<sup>LAB/DEMO</sup></span><span class="lab">SP · 06:12 · vitrine aberta</span><a class="btn" href="#" data-cta-nav>WhatsApp →</a></nav>
+<main>
+<section class="bento" id="hero">
+  <div class="t palco" id="palco"><span class="lab" id="lote">Lote 0412 · sabor 01/06</span><div class="produto" id="produto"></div><span class="nome" id="nome" aria-live="polite"></span></div>
+  <div class="t titulo"><span class="lab">Gelato artesanal · feito hoje</span><h1>Escolha um sabor. O resto a gente leva gelado.</h1><div><p>Seis sabores em destaque. Cada um com a ficha do lote de hoje.</p><p style="margin-top:16px"><a class="btn" id="cta" data-cta href="#">Pedir pote de&nbsp;<span id="cta-n"></span> →</a></p></div></div>
+  <div class="t dado"><span class="lab">Vitrine</span><b>−12 °C</b></div>
+  <div class="t dado"><span class="lab">Lote</span><b>12 kg</b></div>
+  <div class="t nota"><span class="lab" id="tags"></span><p id="nota"></p></div>
+  <div class="t sel" role="radiogroup" aria-label="Sabores em destaque" id="sel"></div>
+</section>
+<section class="timeline">
+  <h2>Do lote das 06h à sua mesa</h2>
+  <div class="linha">
+    <div><span class="lab">01 · escolha</span><p>Escolha até 3 sabores (2 no pote de 500 ml).</p></div>
+    <div><span class="lab">02 · peça</span><p>Toque em pedir: a mensagem já vai pronta no WhatsApp.</p></div>
+    <div><span class="lab">03 · receba</span><p>Retire sem fila ou receba no bairro em caixa térmica, em até 40 min.</p></div>
+  </div>
+  <div class="preco"><div><span class="lab">500 ml · 2 sabores</span><b>R$ 42</b></div><div><span class="lab">1 L · 3 sabores</span><b>R$ 74</b></div></div>
+</section>
+</main>
+<script type="module">
+import { SABORES, ORDEM, pote, seletor, wa } from './shared.js';
+const $ = (id) => document.getElementById(id);
+$('sel').innerHTML = ORDEM.map((id, i) => `<button role="radio" aria-checked="${i === 0}" tabindex="${i ? -1 : 0}" data-id="${id}" style="--sw:${SABORES[id].scoop}"><i aria-hidden="true"></i>0${i + 1} ${SABORES[id].curto.toUpperCase()}</button>`).join('');
+function cena(id, primeira) {
+  const s = SABORES[id], i = ORDEM.indexOf(id);
+  document.documentElement.style.setProperty('--c', s.bg); document.documentElement.style.setProperty('--deep', s.deep);
+  $('nome').textContent = s.nome; $('nota').textContent = s.nota; $('tags').textContent = s.tags.join(' · ');
+  $('lote').textContent = `Lote 04${12 + i} · sabor 0${i + 1}/06`; $('cta-n').textContent = s.curto; $('cta').href = wa(s);
+  const p = $('produto'), velho = p.querySelector('svg');
+  p.insertAdjacentHTML('beforeend', pote(id)); const n = p.lastElementChild;
+  if (velho && !primeira) { n.classList.add('entra'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('entra'))); velho.classList.add('sai'); setTimeout(() => velho.remove(), 450); }
+}
+cena('pistache', true);
+seletor({ raiz: $('sel'), aoTrocar: cena });
+</script>
+</body>
+</html>

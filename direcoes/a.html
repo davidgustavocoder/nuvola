@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lp-projeto" content="lp-gelateria">
+<title>Direção A · Vitrine em cor plena — Nuvola (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,100&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A231E;--cream:#FBF7F1;--bg:#E4EDD9;--deep:#33402A;--f-d:'Fraunces',Georgia,serif;--f-t:'DM Sans',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0}body{font-family:var(--f-t);color:var(--ink);background:var(--cream)}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;color:var(--deep);transition:color .5s var(--ease)}
+.fundo{position:absolute;inset:0;z-index:-1}.fundo i{position:absolute;inset:0;transition:opacity .55s var(--ease)}
+.fundo i::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 68% 52%,#fff8 0,#fff0 70%)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px)}
+.logo{font-family:var(--f-d);font-size:28px;font-weight:500;font-variation-settings:'SOFT' 100;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.nav-l{display:flex;gap:28px;font-size:15px}.nav-l a{color:inherit;text-decoration:none;opacity:.8}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:500;transition:background .5s var(--ease),transform .2s}
+.pill:hover{transform:translateY(-2px)}.pill--ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding:0 clamp(20px,4vw,56px);position:relative}
+.palavra{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:var(--f-d);font-weight:700;font-variation-settings:'SOFT' 100;font-size:clamp(120px,21vw,340px);line-height:.8;letter-spacing:-.05em;opacity:.09;white-space:nowrap;pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.7}
+h1{font-family:var(--f-d);font-weight:400;font-variation-settings:'SOFT' 100;font-size:clamp(40px,5.4vw,84px);line-height:.98;letter-spacing:-.03em;margin:14px 0 18px;max-width:11ch}
+.sub{font-size:clamp(16px,1.3vw,19px);max-width:36ch;line-height:1.5;opacity:.85}
+.sabor{margin:26px 0 22px;padding-top:18px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);max-width:36ch}
+.sabor b{font-family:var(--f-d);font-size:24px;font-weight:500}.sabor span{display:block;margin-top:4px;opacity:.8}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.produto{position:relative;justify-self:center;width:min(42vw,560px);aspect-ratio:400/480}
+.produto svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.produto svg.sai{opacity:0;transform:translateY(24px) scale(.96)}.produto svg.entra{opacity:0;transform:translateY(-30px) scale(1.03)}
+.seletor{display:flex;gap:10px;justify-content:center;padding:18px 20px 28px}
+.seletor button{width:52px;height:52px;border-radius:50%;border:0;background:var(--c);cursor:pointer;position:relative;box-shadow:inset 0 -6px 0 #0001;transition:transform .25s var(--ease)}
+.seletor button::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;opacity:0;transition:opacity .25s}
+.seletor button[aria-checked=true]::after{opacity:1}.seletor button:hover{transform:translateY(-3px)}
+.seletor button:focus-visible{outline:3px solid var(--deep);outline-offset:8px}
+.seletor span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.seletor button[aria-checked=true] span{opacity:1}
+.passos{padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px);background:var(--cream)}
+.passos h2{font-family:var(--f-d);font-weight:400;font-variation-settings:'SOFT' 100;font-size:clamp(34px,4vw,60px);letter-spacing:-.02em;max-width:14ch}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.cartao{background:#fff;border-radius:28px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.cartao em{font-family:var(--f-d);font-style:normal;font-size:56px;font-weight:300;color:#C9B9A6}
+.potes{display:flex;gap:16px;margin-top:16px}.potes div{flex:1;border-radius:28px;padding:24px 28px;background:#F1E9DE;display:flex;justify-content:space-between;align-items:baseline;font-size:18px}
+.potes b{font-family:var(--f-d);font-size:32px;font-weight:500}
+@media (max-width:760px){.nav-l{display:none}.palco{grid-template-columns:1fr;text-align:left;padding-top:4px}
+ .produto{order:-1;width:min(64vw,300px);margin:-6px auto 0}.palavra{top:24%;font-size:34vw}
+ h1{font-size:38px;margin:10px 0 10px}.sabor{margin:14px 0 14px;padding-top:12px}.sub{display:none}
+ .seletor{gap:6px;padding:12px 12px 30px}.seletor button{width:46px;height:46px}
+ .grade{grid-template-columns:1fr}.cartao{min-height:0;gap:18px}.potes{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="fundo" aria-hidden="true"><i id="f1"></i><i id="f2" style="opacity:0"></i></div>
+  <nav><a class="logo" href="#">nuvola</a><div class="nav-l"><a href="#">Sabores</a><a href="#">Como pedir</a><a href="#">A casa</a></div><a class="pill pill--ghost" href="#" data-cta-nav>WhatsApp</a></nav>
+  <div class="palco">
+    <div class="palavra" aria-hidden="true" id="palavra">Pistache</div>
+    <div>
+      <p class="eyebrow">Gelato artesanal · feito hoje</p>
+      <h1>Escolha um sabor. O resto a gente leva gelado.</h1>
+      <p class="sub">Seis sabores em destaque hoje. Toque para provar com os olhos e peça o pote pelo WhatsApp.</p>
+      <p class="sabor" aria-live="polite"><b id="nome"></b><span id="nota"></span></p>
+      <div class="ctas"><a class="pill" id="cta" data-cta href="#">Pedir pote de&nbsp;<span id="cta-n"></span></a><a class="pill pill--ghost" href="#passos">Ver os 18 sabores</a></div>
+    </div>
+    <div class="produto" id="produto"></div>
+  </div>
+  <div class="seletor" role="radiogroup" aria-label="Sabores em destaque" id="sel"></div>
+</header>
+<section class="passos" id="passos">
+  <h2>Seu pote em três passos</h2>
+  <div class="grade">
+    <div class="cartao"><em>01</em><p>Escolha até 3 sabores (2 no pote de 500 ml).</p></div>
+    <div class="cartao"><em>02</em><p>Toque em pedir: a mensagem já vai pronta no WhatsApp.</p></div>
+    <div class="cartao"><em>03</em><p>Retire sem fila ou receba no bairro em caixa térmica, em até 40 min.</p></div>
+  </div>
+  <div class="potes"><div><span>Pote 500 ml · até 2 sabores</span><b>R$ 42</b></div><div><span>Pote 1 L · até 3 sabores</span><b>R$ 74</b></div></div>
+</section>
+<script type="module">
+import { SABORES, ORDEM, pote, seletor, wa } from './shared.js';
+const $ = (id) => document.getElementById(id);
+$('sel').innerHTML = ORDEM.map((id, i) => `<button role="radio" aria-checked="${i === 0}" tabindex="${i ? -1 : 0}" data-id="${id}" style="--c:${SABORES[id].scoop}" aria-label="${SABORES[id].nome}"><span aria-hidden="true">${SABORES[id].curto}</span></button>`).join('');
+let topo = 'f1';
+function cena(id, primeira) {
+  const s = SABORES[id], hero = $('hero');
+  hero.style.setProperty('--deep', s.deep); hero.style.color = s.deep;
+  const novo = topo === 'f1' ? 'f2' : 'f1';
+  $(novo).style.background = s.bg; $(novo).style.opacity = 1; if (!primeira) $(topo).style.opacity = 0; topo = novo;
+  $('palavra').textContent = s.curto; $('nome').textContent = s.nome; $('nota').textContent = s.nota;
+  $('cta-n').textContent = s.curto; $('cta').href = wa(s);
+  const p = $('produto'), velho = p.querySelector('svg');
+  p.insertAdjacentHTML('beforeend', pote(id)); const n = p.lastElementChild;
+  if (velho && !primeira) { n.classList.add('entra'); requestAnimationFrame(() => requestAnimationFrame(() => n.classList.remove('entra'))); velho.classList.add('sai'); setTimeout(() => velho.remove(), 500); }
+}
+cena('pistache', true);
+seletor({ raiz: $('sel'), aoTrocar: cena });
+</script>
+</body>
+</html>
