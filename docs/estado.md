@@ -9,9 +9,10 @@ Porta: 5510
 - Equipe: sem agentes lp-*; papéis executados pelo Diretor; revisão dupla com subagentes general-purpose.
 
 ## Etapa atual
-Rodada 2 de 2 (última) — Etapa 5: os 13 prompts implementados nos três níveis; revisão dupla em curso/consolidada em docs/qa.md; aguardando aprovação final do David.
+Revisão 3 (pedido do David, 26 marcações; além das 2 rodadas do contrato) aplicada e testada. Aguardando a aprovação do David.
 
 ## Feito
+- Revisão 3 (2026-12-04): 18 potes fotográficos em todo o site, com recortes fotográficos de ingredientes (pistache e maracujá continuam ilustrados, ver docs/assets.md). Estação virou carrossel de 3 potes com tema comum (site/js/tema.js). "+" no catálogo, miniaturas no pedido, espaços na barra e painel do pedido fixo até a grade. Também: avaliações com estrelas, ondas, recortes flutuando, pausa única (site/js/boias.js) e reduzido ao vivo. Resultados: teste-r3 39/39, teste-r1 13/13, qa 0/0 (1 sugestão legítima), fps desktop 60 e celular 4× 56–60. Evidências em docs/entrega-r3/ e docs/qa-auto/r3/; gravação em docs/reel/estacao-e-pedido.webm.
 - Etapa 3: direção A escolhida pelo David (com acabamento tipográfico/catálogo editorial da B; refs. de princípio Dondoli, La Cremeria de Cádiz, Messina). Direções e capturas guardadas em direcoes/ e docs/direcoes-capturas/.
 - Etapa 3.5/4: site/ completo; teste R1 (scripts/teste-r1.mjs) 13/13 OK; npm run qa 0 crítico / 0 importante (commit 45ca421).
 - Geradores: scripts/gerar-potes.mjs (SVG por sabor), scripts/gerar-html.mjs (seletor + catálogo estáticos), scripts/gerar-og.mjs.
@@ -20,8 +21,8 @@ Rodada 2 de 2 (última) — Etapa 5: os 13 prompts implementados nos três níve
 - Rodada 1: hero flutuante, troca lateral, ingredientes, selo, mini-potes, foto do Doce de leite, destaque dos cartões, ordem pote → sabores. teste-r1 13/13, npm run qa 0 crítico / 0 importante (1 sugestão: topo difere por causa da flutuação, legítimo).
 
 ## Pendências
-- Foto do pote de pistache: o David mandou na conversa, mas o arquivo não está no disco; salvar em materiais/pote-pistache-original.(webp|png) e rodar scripts/recortar-foto.mjs (marcar foto: true no sabores.js).
-- Opcional: fotos no mesmo padrão para os outros 5 destaques, se o David gerar (hoje só o Doce de leite é foto).
+- Pistache e maracujá: sem foto com licença limpa (as referências eram prévias com marca d'água). Se o David mandar PNGs transparentes limpos, entram pelo scripts/processar-fotos.mjs.
+- Fotos de ingredientes fornecidas: licença a confirmar antes de publicar (docs/assets.md).
 
 ## Próximo passo
-David aprova a versão final (rodada 2 era a última do contrato: qualquer ajuste além de correções é uma 3ª rodada). Depois: Etapa 7 (entrega, README, rascunho de reel, propostas para o cofre) e, se ele salvar, a foto do pistache.
+O David aprova a revisão 3. Depois vem a Etapa 7: entrega, README, reel e propostas para o cofre.

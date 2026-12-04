@@ -19,10 +19,10 @@ const estado = (p) => p.evaluate(() => {
     aviso: document.querySelector('#seletor-aviso').textContent, busy: h.querySelector('[role=radiogroup]').getAttribute('aria-busy'),
   };
 });
-const coerente = (e, id, nome) => e.marcado === id && e.nome === nome && e.img?.includes(`pote-${id}.svg`) && e.imgOk && e.cta.includes(nome);
+const coerente = (e, id, nome) => e.marcado === id && e.nome === nome && e.img?.includes(`potes/pote-${id}.webp`) && e.imgOk && e.cta.includes(nome);
 const nova = async (rotas = {}, vp = { width: 1440, height: 900 }, cedo = false) => {
   const ctx = await b.newContext({ viewport: vp }); const p = await ctx.newPage();
-  for (const [id, acao] of Object.entries(rotas)) await p.route(`**/pote-${id}.svg`, async (r) => {
+  for (const [id, acao] of Object.entries(rotas)) await p.route(`**/potes/pote-${id}.webp`, async (r) => {
     if (acao === 'abort') return r.abort(); await new Promise((x) => setTimeout(x, acao)); return r.continue(); });
   if (cedo) { await p.goto(URL_, { waitUntil: 'domcontentloaded' }); return { ctx, p }; } // clica antes de a imagem chegar (em voo)
   await p.goto(URL_, { waitUntil: 'networkidle' }); await p.waitForTimeout(1400); return { ctx, p };

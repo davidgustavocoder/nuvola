@@ -15,7 +15,7 @@ export function iniciarHero(hero) {
     hero, desce: $('.hero__desce', hero), sombra: $('.hero__sombra', hero), selo: $('.hero__selo', hero),
     palavra: $('.palavra__txt', hero), mask: $('.palavra__mask', hero),
     fundo: $('.plano--fundo', hero), pote: $('.plano--pote', hero), frente: $('.plano--frente', hero),
-    ingrFundo: $('[data-plano="fundo"] svg', hero), ingrFrente: $('[data-plano="frente"] svg', hero),
+    ingrFundo: [...hero.querySelectorAll('.plano--fundo .ingr img')], ingrFrente: [...hero.querySelectorAll('.plano--frente .ingr img')],
     descricao: hero.querySelectorAll('.hero__nome, .hero__nota'),
   };
   porNivel((nivel) => {
@@ -73,7 +73,7 @@ export function passagem({ velho, novo, dir, aoCruzar, aoTerminar, ingredientes 
   const nivel = nivelAtual();
   if (nivel === 'estatico') { aoCruzar(); ingredientes(); aoTerminar(); return; }
   const leve = nivel === 'leve', d = leve ? 95 : 125, T = 0.42;
-  const ingrs = [el.ingrFundo, el.ingrFrente];
+  const ingrs = [...el.ingrFundo, ...el.ingrFrente];
   const tl = gsap.timeline({ onComplete: () => { tlTroca = null; aoTerminar(); } });
   tlTroca = tl;
   gsap.set(novo, { xPercent: d * dir, rotation: 12 * dir, opacity: 1 });

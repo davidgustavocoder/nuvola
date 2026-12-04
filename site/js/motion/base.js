@@ -31,13 +31,23 @@ export function porNivel(setup) {
   });
 }
 
-export function iniciarLenis() {
-  if (reduzido()) return null;
-  const lenis = new Lenis({ lerp: 0.12, anchors: { offset: -84 }, prevent: (n) => n.closest?.('dialog') });
+let lenis = null;
+const passo = (t) => lenis?.raf(t * 1000);
+function ligarLenis() {
+  lenis = new Lenis({ lerp: 0.12, anchors: { offset: -84 }, prevent: (n) => n.closest?.('dialog') });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
   window.lenis = lenis; // usado pelos scripts de medição
+}
+export function iniciarLenis() {
+  gsap.ticker.add(passo);
+  gsap.ticker.lagSmoothing(0);
+  if (!reduzido()) ligarLenis();
+  // movimento reduzido ligado com a página aberta: rolagem nativa e revelações já visíveis (e o contrário)
+  matchMedia(NIVEIS.estatico).addEventListener('change', (e) => {
+    if (e.matches) { lenis?.destroy(); lenis = null; window.lenis = null; document.documentElement.classList.remove('mov'); }
+    else if (!lenis) ligarLenis();
+    ScrollTrigger.refresh();
+  });
   return lenis;
 }
 document.fonts.ready.then(() => ScrollTrigger.refresh());

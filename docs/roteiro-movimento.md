@@ -29,3 +29,18 @@ Ordem da página: hero → faixa → Feito aqui → estação → Monte seu pote
 - Desktop 1440/1920: abertura 60 fps; trocas 60 fps (p5 60); rolagem 60 (p5 ≥ 59).
 - Celular 390 com CPU 4×: abertura 58; trocas 49–60 (p5 59); rolagem 57–61.
 - Ajustes que garantiram isso: grão do hero sem `mix-blend-mode`; sombra do pote **embutida na imagem** (`feDropShadow` no SVG, sombra de canvas na foto), sem `filter` em elemento que se move.
+
+## Revisão 3 (2026-12-04): movimentos novos ou alterados
+| # | Movimento | Técnica | Status |
+|---|---|---|---|
+| 23 | Estação sobe sobre "Feito aqui" | scrub `top bottom → top 30%`: nuvem 70 px, potes 170 px, fruta 280 px (×0,45 no celular), reversível; a cena tem margem negativa e a casa ganhou espaço embaixo (os números não ficam cobertos) | feito |
+| 6 | Troca dos 3 potes | transições CSS de `transform`/`opacity`/`z-index` por `data-pos` (0,7 s): cliques rápidos redirecionam e a última escolha vence. Recortes trocam depois do `decode()`, com contador de pedido; no reduzido, a troca é direta | feito |
+| 26 | Flutuação da estação | CSS em invólucros (`.estacao__boia`), com fases diferentes; fica parada durante a troca (`estacao--trocando`, 760 ms) e fora da tela (`data-fora`) | feito |
+| 13 | Recortes do título flutuando | CSS em `.recorte__boia`; a entrada e a rolagem ficam no `img` (GSAP), sem conflito | feito |
+| 17 | 5 estrelas | scrub `top 67% → top 50%`, stagger, a 5ª preenchida em 90 %; rótulo único "4,9 de 5"; no reduzido, estáticas | feito |
+| 18/19 | Ondas | SVG com 2× a largura e `translateX(-50%)` linear (24 s / 30 s), parado fora da tela; altura reservada | feito |
+| 10 | Espaços da barra | pousa (0,7 s) + 3 ciclos de flutuação (< 5 s), sem pausa necessária | feito |
+| 20/21 | Painel do pedido | ScrollTrigger `pin` (sem `pinSpacing`) de `top 96px` até a grade ficar a 40 px do fim do painel. Não é animação: vale também no reduzido | feito |
+
+Pausa: um único botão (`#pausa`) para hero, estação, recortes e ondas. Ele só aparece com uma dessas áreas na tela e sem movimento reduzido.
+

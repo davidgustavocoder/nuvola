@@ -1,4 +1,4 @@
-// Gera site/public/img/pote-<id>.svg a partir de site/js/sabores.js (mesma geometria, luz e escala: receita R1).
+// Gera site/public/img/pote-<id>.svg a partir de site/js/sabores.js (mesma geometria, luz e escala: receita R1). (legado: os potes do site agora são as fotos em img/potes/, ver scripts/processar-fotos.mjs)
 import fs from 'node:fs';
 import { SABORES } from '../site/js/sabores.js';
 const svg = (s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">

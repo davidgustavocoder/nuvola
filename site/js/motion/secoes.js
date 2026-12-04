@@ -20,6 +20,7 @@ export function iniciarSecoes() {
     blocosPote();
     limpar.push(cascata(), trilho(completo));
     fecho(completo);
+    estrelas();
     assinatura();
     ScrollTrigger.sort();
     return () => limpar.forEach((f) => f && f());
@@ -103,17 +104,16 @@ function seloCasa() {
   gsap.from('.casa__selo', { scale: 0.72, rotation: -70, opacity: 0, duration: D.longa, ease: 'assinatura', transformOrigin: '50% 50%', scrollTrigger: uma('.casa__palco', 'top 72%') });
 }
 
-// 7. Vitrine da estação: forma da Nuvola e pote entram com defasagem de posição e tempo; depois a cena respira (< 5 s).
+// 7 + 23. Vitrine da estação: a cena sobe sobre a borda de "Feito aqui" num trecho curto de rolagem,
+// em três planos com velocidades diferentes (nuvem atrás, potes no meio, fruta na frente) e assenta quando a seção chega.
+// Reversível (scrub), rolagem comum por baixo; no celular a amplitude é menor. A flutuação depois disso é CSS (data-boia).
 function estacao(completo) {
-  const nuvem = $('.estacao__nuvem'), pote = $('.estacao__pote'), [a, b] = $$('.estacao__ingr svg');
-  const k = completo ? 1 : 0.5;
-  const tl = gsap.timeline({ defaults: { ease: 'assinatura' }, scrollTrigger: uma('.estacao__cena', 'top 75%') });
-  tl.from(nuvem, { xPercent: -10 * k, scale: 0.82, opacity: 0, duration: D.longa, transformOrigin: '50% 60%' }, 0)
-    .from(pote, { x: 40 * k, y: 90 * k, rotation: 8, opacity: 0, duration: D.longa }, 0.22)
-    .from(a, { y: 60 * k, rotation: -30, scale: 0.4, opacity: 0, duration: D.media + 0.1, ease: 'back.out(1.8)' }, 0.55)
-    .from(b, { scale: 0.3, opacity: 0, duration: D.media }, 0.7)
-    .to(nuvem, { scale: 1.035, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, '>-0.1')
-    .to(pote, { y: -8, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 1 }, '<0.2');
+  const k = completo ? 1 : 0.45;
+  gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#estacao', start: 'top bottom', end: 'top 30%', scrub: 0.5 } })
+    .fromTo('.estacao__plano--nuvem', { y: 70 * k }, { y: 0 }, 0)
+    .fromTo('.estacao__plano--potes', { y: 170 * k }, { y: 0 }, 0)
+    .fromTo('.estacao__plano--frente', { y: 280 * k, rotation: 8 }, { y: 0, rotation: 0 }, 0);
+  gsap.from(['.estacao__ctrl', '.estacao__texto > *'], { opacity: 0, y: 16, duration: D.media, ease: 'assinatura', stagger: 0.07, scrollTrigger: uma('.estacao__texto', 'top 82%') });
 }
 
 // 4. Monte seu pote: título → imagem → três itens, com subida curta. O montador nunca some.
@@ -147,9 +147,9 @@ export function aoFiltrar(visiveis) {
 // 9. "O que vai no seu gelato?": no desktop, um trecho curto de rolagem vertical move a faixa na horizontal
 // até o último cartão entrar inteiro; no celular, deslize nativo com scroll-snap (CSS) e botões.
 function trilho(completo) {
-  gsap.from('.recorte svg', { scale: 0.4, rotation: -30, opacity: 0, duration: D.media + 0.1, ease: 'back.out(1.8)', stagger: 0.12, scrollTrigger: uma('.ingredientes__cab', 'top 80%') });
-  gsap.to('.recorte--a svg', { y: -50, ease: 'none', scrollTrigger: { trigger: '.ingredientes', start: 'top bottom', end: 'top top', scrub: true } });
-  gsap.to('.recorte--b svg', { y: -24, ease: 'none', scrollTrigger: { trigger: '.ingredientes', start: 'top bottom', end: 'top top', scrub: true } });
+  gsap.from('.recorte img', { scale: 0.4, rotation: -30, opacity: 0, duration: D.media + 0.1, ease: 'back.out(1.8)', stagger: 0.12, scrollTrigger: uma('.ingredientes__cab', 'top 80%') });
+  gsap.to('.recorte--a img', { y: -50, ease: 'none', scrollTrigger: { trigger: '.ingredientes', start: 'top bottom', end: 'top top', scrub: true } });
+  gsap.to('.recorte--b img', { y: -24, ease: 'none', scrollTrigger: { trigger: '.ingredientes', start: 'top bottom', end: 'top top', scrub: true } });
   if (!completo) return;
   const sec = $('.ingredientes'), tr = $('.trilho'), lista = $('#trilho');
   tr.classList.add('trilho--preso');
@@ -177,6 +177,12 @@ function fecho(completo) {
     onSplit: (self) => gsap.from(self.words, { yPercent: 110, duration: D.media + 0.1, ease: 'assinatura', stagger: 0.06, scrollTrigger: uma(sec, 'top 62%') }),
   });
   gsap.from(['.levar__sub', '.levar__acoes', '.levar .aviso-demo'], { opacity: 0, y: 14, duration: D.media, ease: 'assinatura', stagger: 0.08, delay: 0.3, scrollTrigger: uma(sec, 'top 62%') });
+}
+
+// 17. Estrelas da nota: uma a uma, enquanto a área sobe do terço de baixo até o centro da tela (scrub, reversível).
+function estrelas() {
+  gsap.fromTo('.estrela', { scale: 0.2, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: 0, ease: 'back.out(2)', stagger: 0.5,
+    scrollTrigger: { trigger: '.provas__estrelas', start: 'top 67%', end: 'top 50%', scrub: 0.4 } });
 }
 
 // 13. Assinatura tipográfica no rodapé: sobe junto com a rolagem até assentar no fim da página.

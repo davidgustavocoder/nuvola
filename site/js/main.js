@@ -1,6 +1,9 @@
 // Nuvola (DEMO) — interações. Movimento em js/motion/ (GSAP + Lenis, modo carregado).
-import { SABORES, DESTAQUES, GRUPOS, SELOS, PRECO, preco500, poteSrc } from './sabores.js';
-import { iniciarLenis, gsap } from './motion/base.js';
+import { SABORES, DESTAQUES, GRUPOS, SELOS, PRECO, preco500, poteSrc, potePeq, ingrSrc } from './sabores.js';
+import { iniciarLenis, gsap, ScrollTrigger } from './motion/base.js';
+import { aplicarTema } from './tema.js';
+import { iniciarEstacao } from './estacao.js';
+import { iniciarBoias } from './boias.js';
 import { iniciarHero, passagem, encerrarTroca } from './motion/hero.js';
 import { iniciarSecoes, aoFiltrar } from './motion/secoes.js';
 
@@ -37,7 +40,6 @@ const campo = (k) => $$(`[data-v="${k}"]`, hero);
 const potes = { a: $('[data-pote="a"]', hero), b: $('[data-pote="b"]', hero) };
 const camadas = { a: $('[data-camada="a"]', hero), b: $('[data-camada="b"]', hero) };
 const palavra = $('.palavra__txt', hero);
-const final = $('.levar');
 let pedido = 0, exibida = DESTAQUES[0].id, poteAtivo = 'a', camadaAtiva = 'a';
 
 const marcar = (id, attr) => botoes.forEach((b) => b.toggleAttribute(attr, b.dataset.id === id));
@@ -54,16 +56,10 @@ function dados(s) {
   camadaAtiva = novaC;
   hero.style.setProperty('--bg', s.bg); hero.style.setProperty('--deep', s.deep);
   topo.style.setProperty('--deep', s.deep);
-  if (final) { final.style.setProperty('--bg', s.bg); final.style.setProperty('--deep', s.deep);
-    $('[data-v-final]').href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`); $('[data-v-final-n]').textContent = s.curto;
-    // fecho: o sabor escolhido no hero fica no meio; os laterais são dois outros destaques
-    $('[data-v-final-img]').src = poteSrc(s);
-    const outros = DESTAQUES.filter((x) => x !== s);
-    $$('.levar__pote[data-lado]').forEach((img, k) => (img.src = poteSrc(outros[k]))); }
-  // o pote que viaja até "Feito aqui" é sempre o ativo
+  // o pote que viaja até "Feito aqui" é sempre o do hero; o tema comum (fecho, cor do navegador) segue a última escolha
   $$('.casa__pote, .viajante').forEach((img) => (img.src = poteSrc(s)));
   document.documentElement.style.setProperty('--cena', s.bg);
-  document.querySelector('meta[name="theme-color"]').content = s.bg;
+  aplicarTema(s, wa);
   campo('num').forEach((e) => (e.textContent = String(i + 1).padStart(2, '0')));
   campo('grupo').forEach((e) => (e.textContent = g1[s.grupo]));
   campo('nome').forEach((e) => (e.textContent = s.nome));
@@ -74,8 +70,10 @@ function dados(s) {
   campo('selo').forEach((e) => (e.textContent = real(preco500(s))));
   palavra.textContent = s.curto;
 }
-const usos = { fundo: $('[data-plano="fundo"] use', hero), frente: $('[data-plano="frente"] use', hero) };
-const trocarIngredientes = (s) => Object.entries(usos).forEach(([k, u]) => u.setAttribute('href', `img/ingredientes.svg#${s.ingr[k]}`));
+// recortes do hero: fundo, frente e dois extras pequenos (um em cada plano), todos do sabor ativo
+const recortes = $$('[data-ingr]', hero);
+const fonteRecorte = (s, k) => ingrSrc(k.startsWith('extra') ? s.ingr.extra[Number(k.slice(6))] : s.ingr[k]);
+const trocarIngredientes = (s) => recortes.forEach((img) => { img.src = fonteRecorte(s, img.dataset.ingr); });
 function aplicarCena(s, img, dir) {
   encerrarTroca(); // uma troca ainda em curso termina na hora: a última escolha vence
   const novoP = poteAtivo === 'a' ? 'b' : 'a', velhoP = potes[poteAtivo], n = potes[novoP];
@@ -91,21 +89,6 @@ function aplicarCena(s, img, dir) {
     aoTerminar: () => { if (velhoP !== potes[poteAtivo]) { velhoP.hidden = true; gsap.set(velhoP, { clearProps: 'transform,opacity' }); } },
   });
 }
-// flutuação contínua: botão de pausa (WCAG 2.2.2); pausa fora da tela e com a aba oculta
-const pausa = $('.hero__pausa', hero);
-let pausadoPeloUsuario = false, heroVisivel = true;
-const aplicarPausa = () => hero.classList.toggle('hero--pausado', pausadoPeloUsuario || !heroVisivel || document.hidden);
-if (document.documentElement.classList.contains('mov')) {
-  pausa.hidden = false;
-  pausa.addEventListener('click', () => {
-    pausadoPeloUsuario = !pausadoPeloUsuario;
-    pausa.setAttribute('aria-pressed', pausadoPeloUsuario);
-    pausa.querySelector('.sr').textContent = pausadoPeloUsuario ? 'Retomar animação' : 'Pausar animação';
-    aplicarPausa();
-  });
-  new IntersectionObserver(([e]) => { heroVisivel = e.isIntersecting; aplicarPausa(); }).observe(hero);
-  document.addEventListener('visibilitychange', aplicarPausa);
-}
 async function selecionar(id) {
   if (id === exibida && !grupo.hasAttribute('aria-busy')) return;
   const meu = ++pedido, s = porId[id];
@@ -114,6 +97,8 @@ async function selecionar(id) {
   const img = new Image(); img.src = poteSrc(s);
   let ok = true;
   try { await img.decode(); } catch { ok = false; }
+  // os recortes também chegam decodificados, para trocarem junto com o pote
+  await Promise.all(recortes.map((r) => { const i = new Image(); i.src = fonteRecorte(s, r.dataset.ingr); return i.decode().catch(() => {}); }));
   if (meu !== pedido) return; // chegou outra seleção no meio: a última vence
   grupo.removeAttribute('aria-busy'); marcar(null, 'data-pendente');
   if (!ok) {
@@ -138,12 +123,16 @@ botoes.forEach((b, i) => {
 // pré-carrega os 6 potes do seletor depois da primeira pintura
 addEventListener('load', () => setTimeout(() => DESTAQUES.slice(1).forEach((s) => { const i = new Image(); i.src = poteSrc(s); }), 600));
 
+iniciarEstacao(wa);
+iniciarBoias();
+
 iniciarHero(hero);
 iniciarSecoes();
 
 /* ---------- 2. Monte seu pote ---------- */
 const form = $('#montador'), lista = $('#montador-lista'), vazio = $('#montador-vazio'), conta = $('#montador-conta');
-const total = $('#montador-total'), ctaPote = $('#montador-cta'), barra = $('#barra-pote'), barraConta = $('#barra-conta');
+const total = $('#montador-total'), ctaPote = $('#montador-cta'), barra = $('#barra-pote'), barraConta = $('#barra-conta'), barraSlots = $('#barra-slots');
+let novo = null; // sabor que acabou de entrar (anima só ele)
 const pote = { tamanho: '500', sabores: [] };
 const limite = () => (pote.tamanho === '500' ? 2 : 3);
 const statusPote = $('#montador-status');
@@ -156,7 +145,11 @@ function desenharPote(anuncio) {
   }
   statusPote.textContent = anuncio || '';
   lista.innerHTML = pote.sabores.map((id) => { const s = porId[id];
-    return `<li style="--c:${s.bg};--d:${s.deep}">${s.nome}<button type="button" data-tirar="${id}" aria-label="Tirar ${s.nome} do pote">×</button></li>`; }).join('');
+    return `<li style="--c:${s.bg};--d:${s.deep}"${id === novo ? ' data-novo' : ''}><img src="${potePeq(s)}" width="40" height="48" alt=""><span>${s.nome}</span><button type="button" data-tirar="${id}" aria-label="Tirar ${s.nome} do pote">×</button></li>`; }).join('');
+  // barra: um espaço por sabor permitido; vazio mostra a silhueta do copo
+  barraSlots.innerHTML = Array.from({ length: lim }, (_, k) => { const id = pote.sabores[k];
+    return id ? `<li class="barra-slot barra-slot--cheio"${id === novo ? ' data-novo' : ''}><img src="${potePeq(porId[id])}" width="40" height="48" alt=""></li>` : '<li class="barra-slot"></li>'; }).join('');
+  novo = null;
   vazio.hidden = pote.sabores.length > 0;
   conta.textContent = `(${pote.sabores.length} de ${lim})`;
   const extra = pote.sabores.some((id) => porId[id].grupo === 'especial') ? PRECO.especial : 0;
@@ -171,20 +164,60 @@ function desenharPote(anuncio) {
 }
 function adicionar(id) {
   if (pote.sabores.includes(id)) return { ok: true, msg: `${porId[id].nome} já está no seu pote.` };
-  if (pote.sabores.length >= limite()) return { ok: false, msg: `Seu pote de ${pote.tamanho === '500' ? '500 ml' : '1 L'} já tem ${limite()} sabores. ${pote.tamanho === '500' ? 'Troque para 1 L ou tire um sabor.' : 'Tire um sabor para trocar.'}` };
-  pote.sabores.push(id); desenharPote();
-  return { ok: true, msg: `${porId[id].nome} entrou no pote (${pote.sabores.length} de ${limite()}).` };
+  if (pote.sabores.length >= limite()) return { ok: false, limite: true, msg: `Seu pote de ${pote.tamanho === '500' ? '500 ml' : '1 L'} já tem ${limite()} sabores. ${pote.tamanho === '500' ? 'Troque para 1 L ou tire um sabor.' : 'Tire um sabor para trocar.'}` };
+  pote.sabores.push(id); novo = id;
+  const msg = `${porId[id].nome} entrou no pote (${pote.sabores.length} de ${limite()}).`;
+  desenharPote(msg);
+  return { ok: true, novo: true, msg };
 }
 form.addEventListener('change', (e) => { if (e.target.name === 'tamanho') { pote.tamanho = e.target.value; desenharPote(); } });
 lista.addEventListener('click', (e) => {
   const b = e.target.closest('[data-tirar]'); if (!b) return;
-  pote.sabores = pote.sabores.filter((x) => x !== b.dataset.tirar); desenharPote();
-  (lista.querySelector('button') || ctaPote).focus();
+  pote.sabores = pote.sabores.filter((x) => x !== b.dataset.tirar);
+  desenharPote(`${porId[b.dataset.tirar].nome} saiu do pote (${pote.sabores.length} de ${limite()}).`);
+  (lista.querySelector('button') || ctaPote).focus({ preventScroll: true }); // o retorno não mexe na rolagem
 });
 let pedidoVisivel = false;
-new IntersectionObserver(([e]) => { pedidoVisivel = e.isIntersecting; atualizarBarra(); }, { threshold: .15 }).observe($('#como-pedir'));
+new IntersectionObserver(([e]) => { pedidoVisivel = e.isIntersecting; atualizarBarra(); }, { threshold: .15 }).observe(form);
 function atualizarBarra() { barra.hidden = !(pote.sabores.length && !pedidoVisivel); }
 desenharPote();
+
+// Aviso do "+" no catálogo: retorno na hora, sem mover a rolagem; no limite, diz o motivo e oferece a saída.
+const avisoPote = $('#aviso-pote'), avisoTxt = $('#aviso-pote-txt'), avisoAcao = $('#aviso-pote-acao'), avisoSr = $('#aviso-pote-sr');
+let avisoTimer = 0, avisoFn = null;
+function avisar(msg, acao) {
+  avisoTxt.textContent = msg; avisoSr.textContent = ''; requestAnimationFrame(() => (avisoSr.textContent = msg));
+  avisoAcao.hidden = !acao; avisoFn = acao?.fn || null; if (acao) avisoAcao.textContent = acao.rotulo;
+  avisoPote.classList.add('aviso-pote--on'); esconderAviso(acao ? 7000 : 3200);
+}
+function esconderAviso(ms) { clearTimeout(avisoTimer); avisoTimer = setTimeout(() => { if (!avisoPote.matches(':hover, :focus-within')) avisoPote.classList.remove('aviso-pote--on'); else esconderAviso(1500); }, ms); }
+avisoAcao.addEventListener('click', () => { const fn = avisoFn; avisoPote.classList.remove('aviso-pote--on'); fn?.(); });
+$('#aviso-pote-fechar').addEventListener('click', () => avisoPote.classList.remove('aviso-pote--on'));
+function pedirPeloMais(id, botao) {
+  const r = adicionar(id);
+  if (r.novo) { botao.setAttribute('data-ok', ''); setTimeout(() => botao.removeAttribute('data-ok'), 1400); return avisar(r.msg); }
+  if (!r.limite) return avisar(r.msg);
+  if (pote.tamanho === '500') {
+    return avisar(r.msg, { rotulo: `Trocar para 1 L e pôr ${porId[id].curto}`, fn: () => {
+      $('input[name="tamanho"][value="1000"]', form).checked = true; pote.tamanho = '1000'; desenharPote();
+      pedirPeloMais(id, botao); botao.focus({ preventScroll: true });
+    } });
+  }
+  avisar(r.msg, { rotulo: 'Ver meu pote', fn: () => { form.scrollIntoView({ block: 'center' }); (lista.querySelector('button') || ctaPote).focus({ preventScroll: true }); } });
+}
+$('#grade').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) pedirPeloMais(b.dataset.add, b); });
+
+// Desktop: o painel do pedido acompanha a coluna da direita além de "Tamanhos" e para antes da grade de cartões.
+gsap.matchMedia().add('(min-width: 960px)', () => {
+  const st = ScrollTrigger.create({
+    trigger: form, start: 'top 96px', endTrigger: '#grade', end: () => `top ${96 + form.offsetHeight + 40}px`,
+    pin: true, pinSpacing: false, invalidateOnRefresh: true,
+  });
+  let alto = form.offsetHeight, t = 0;
+  const ro = new ResizeObserver(() => { if (Math.abs(form.offsetHeight - alto) > 4) { alto = form.offsetHeight; clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 150); } });
+  ro.observe(form);
+  return () => { ro.disconnect(); st.kill(); };
+});
 
 /* ---------- 3. Catálogo: filtros e detalhe ---------- */
 const cartoes = $$('.cartao'), contaCat = $('#catalogo-conta'), vazioCat = $('#catalogo-vazio');
