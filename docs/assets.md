@@ -7,7 +7,7 @@ Originais em `C:\Users\david\OneDrive\Apps\Desktop\fotos nuvola` (fora do reposi
 | `potes/pote-<id>.webp` (18) · 800×960, base em y=900, sombra embutida | `18 sabores/WebP/pote-<id>.webp`: imagens geradas pelo David (ChatGPT) | Do David | hero, Feito aqui, viajante, estação, catálogo (srcset), detalhes, perfis, fecho, OG | em uso |
 | `potes/pote-<id>-p.webp` (18) · 200×240 | os mesmos | Do David | seletor, "Seus sabores", espaços da barra, catálogo em 1x | em uso |
 | `potes/vazio.webp` e `vazio-c.webp` | `pote-cacau.webp`: corpo do copo + interior desenhado | Do David (derivado) | figura "Tamanhos" (`-c`, justo) e silhueta dos espaços vazios da barra (máscara) | em uso |
-| `ingr/morango`, `morango-b` | `transferir.jpg` | Fornecido pelo David, **licença a confirmar antes de publicar** | hero, recorte do título, faixa | em uso |
+| `ingr/morango`, `morango-b` | `transferir.jpg` | Fornecido pelo David; uso liberado por ele para publicação em 2026-12-04 | hero, recorte do título, faixa | em uso |
 | `ingr/manjericao` | foto de manjericão (nome em russo) | idem | hero, faixa | em uso |
 | `ingr/mirtilo`, `-b`, `-c` | `transferir (1).jpg` | idem | hero, estação, recorte do título, faixa | em uso |
 | `ingr/doce-de-leite` | "Caramel dulce de leche…" | idem | hero, faixa | em uso |

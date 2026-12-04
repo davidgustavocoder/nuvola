@@ -22,7 +22,7 @@ Revisão 3 (pedido do David, 26 marcações; além das 2 rodadas do contrato) ap
 - Rodada 1: hero flutuante, troca lateral, ingredientes, selo, mini-potes, foto do Doce de leite, destaque dos cartões, ordem pote → sabores. teste-r1 13/13, npm run qa 0 crítico / 0 importante (1 sugestão: topo difere por causa da flutuação, legítimo).
 
 ## Pendências
-- Fotos de ingredientes fornecidas: licença a confirmar antes de publicar (docs/assets.md).
+- Nenhuma (licença das fotos de ingredientes confirmada pelo David em 2026-12-04).
 
 ## Próximo passo
 O David aprova a revisão 3. Depois vem a Etapa 7: entrega, README, reel e propostas para o cofre.
