@@ -9,13 +9,14 @@ Porta: 5510
 - Equipe: sem agentes lp-*; papéis executados pelo Diretor; revisão dupla com subagentes general-purpose.
 
 ## Etapa atual
-Rodada 2 de 2 (última; exceção de DEMO: 13 prompts de animação e ~9 seções) — Etapa 3.6 da lp-motion-studio: protótipo do momento-assinatura (hero) apresentado; aguardando ok do David para seguir com os prompts 3–7 e 9–13 (ver docs/roteiro-movimento.md).
+Rodada 2 de 2 (última) — Etapa 5: os 13 prompts implementados nos três níveis; revisão dupla em curso/consolidada em docs/qa.md; aguardando aprovação final do David.
 
 ## Feito
 - Etapa 3: direção A escolhida pelo David (com acabamento tipográfico/catálogo editorial da B; refs. de princípio Dondoli, La Cremeria de Cádiz, Messina). Direções e capturas guardadas em direcoes/ e docs/direcoes-capturas/.
 - Etapa 3.5/4: site/ completo; teste R1 (scripts/teste-r1.mjs) 13/13 OK; npm run qa 0 crítico / 0 importante (commit 45ca421).
 - Geradores: scripts/gerar-potes.mjs (SVG por sabor), scripts/gerar-html.mjs (seletor + catálogo estáticos), scripts/gerar-og.mjs.
 
+- Rodada 2: 13 prompts (roteiro em docs/roteiro-movimento.md): seções novas Vitrine da estação, O que vai no seu gelato?, Qual é o seu gelato de hoje?, Leve a Nuvola pra casa; Feito aqui logo após o hero (pote viajante + faixa + selo). teste-r1 13/13; npm run qa 0/0 (1 sugestão legítima); fps desktop 60 / celular 4× 56–60; JS 66,8 KB gzip.
 - Rodada 1: hero flutuante, troca lateral, ingredientes, selo, mini-potes, foto do Doce de leite, destaque dos cartões, ordem pote → sabores. teste-r1 13/13, npm run qa 0 crítico / 0 importante (1 sugestão: topo difere por causa da flutuação, legítimo).
 
 ## Pendências
@@ -23,4 +24,4 @@ Rodada 2 de 2 (última; exceção de DEMO: 13 prompts de animação e ~9 seçõe
 - Opcional: fotos no mesmo padrão para os outros 5 destaques, se o David gerar (hoje só o Doce de leite é foto).
 
 ## Próximo passo
-Com o ok do David: prompts 3 (pote viajante) e 5 (tipografia), depois seções novas (7, 9, 12, 13), divisória (10), selo (11), entradas (4, 6). Ao fim: build, shots, fps, revisão dupla (QA técnico + impacto).
+David aprova a versão final (rodada 2 era a última do contrato: qualquer ajuste além de correções é uma 3ª rodada). Depois: Etapa 7 (entrega, README, rascunho de reel, propostas para o cofre) e, se ele salvar, a foto do pistache.

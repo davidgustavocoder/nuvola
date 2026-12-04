@@ -92,18 +92,72 @@
   <button class="hero__pausa" type="button" aria-pressed="false" data-qa-so-js hidden><span class="sr">Pausar animação</span><i aria-hidden="true"></i></button>
 </section>
 
-<!-- 2. Monte seu pote -->
+<!-- Divisória: a faixa bege do copo cruza a passagem do hero para "Feito aqui" -->
+<div class="faixa" aria-hidden="true"><p class="faixa__trilho"><span>nuvola</span><span>gelato artesanal</span><span>feito hoje</span><span>nuvola</span><span>pequenos lotes</span><span>feito hoje</span><span>nuvola</span><span>gelato artesanal</span><span>feito hoje</span><span>nuvola</span><span>pequenos lotes</span><span>feito hoje</span></p></div>
+
+<!-- 2. Feito aqui: o pote do hero pousa aqui, dentro do selo circular -->
+<section class="casa" id="a-casa" aria-labelledby="casa-titulo">
+  <i class="casa__veu" aria-hidden="true"></i>
+  <div class="casa__palco">
+    <svg class="casa__selo" viewBox="0 0 220 220" aria-hidden="true"><defs><path id="anel" d="M110 110m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0"/></defs><circle cx="110" cy="110" r="106" fill="none" stroke="currentColor" stroke-opacity=".25"/><circle cx="110" cy="110" r="78" fill="none" stroke="currentColor" stroke-opacity=".25"/><text><textPath href="#anel" textLength="575" lengthAdjust="spacing">NUVOLA · GELATO ARTESANAL · FEITO AQUI · DESDE AS 6H ·</textPath></text></svg>
+    <div class="casa__pouso"><img class="casa__pote" src="img/pote-pistache.svg" width="400" height="480" alt="" decoding="async"></div>
+  </div>
+  <div class="casa__texto" data-titulo>
+    <p class="rotulo"><span class="rotulo__n">02</span> Feito aqui</p>
+    <h2 id="casa-titulo">Pequenos lotes. Nada de estoque.</h2>
+    <p>Toda manhã a vitrine recomeça. Batemos poucas cubas, só com o que a feira trouxe, e o que sobra vira sobremesa da equipe. O pistache vem de Bronte, o cacau do sul da Bahia, a manga do Vale do São Francisco: cada sabor diz de onde veio e em que época está no ponto.</p>
+  </div>
+  <dl class="casa__processo">
+    <div data-reveal><dt>Ingrediente</dt><dd>Fruta da feira, leite da manhã e oleaginosas tostadas aqui.</dd></div>
+    <div data-reveal><dt>Preparo</dt><dd>Cubas de no máximo 12 kg, batidas a partir das 6h.</dd></div>
+    <div data-reveal><dt>Textura</dt><dd>Pouco ar na massa: denso, sedoso, servido a −12 °C.</dd></div>
+  </dl>
+  <dl class="casa__numeros">
+    <div data-reveal><dt>A primeira cuba sai da máquina</dt><dd>06h</dd></div>
+    <div data-reveal><dt>Por lote, no máximo</dt><dd>12 kg</dd></div>
+    <div data-reveal><dt>Corante ou aroma artificial</dt><dd>0</dd></div>
+  </dl>
+</section>
+
+<!-- 3. Vitrine da estação (editorial) -->
+<section class="estacao" id="estacao" aria-labelledby="estacao-titulo">
+  <div class="estacao__cena" aria-hidden="true">
+    <svg class="estacao__nuvem" viewBox="0 0 400 300"><path d="M96 262c-48 0-80-32-80-72 0-38 30-68 68-70 8-52 52-90 106-90 42 0 78 22 94 58 10-4 22-6 34-6 54 0 66 42 66 92 0 54-22 88-78 88z"/></svg>
+    <img class="estacao__pote" src="img/pote-maracuja.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+    <span class="estacao__ingr estacao__ingr--a"><svg viewBox="0 0 64 64"><use href="img/ingredientes.svg#maracuja"/></svg></span>
+    <span class="estacao__ingr estacao__ingr--b"><svg viewBox="0 0 64 64"><use href="img/ingredientes.svg#maracuja-sementes"/></svg></span>
+  </div>
+  <div class="estacao__texto" data-titulo>
+    <p class="rotulo"><span class="rotulo__n">03</span> Da estação · dezembro a março</p>
+    <h2 id="estacao-titulo">Maracujá azedinho, enquanto o verão deixar.</h2>
+    <p>O maracujá azedo chega do Vale do Ribeira três vezes por semana. A polpa entra inteira, com as sementes, e o sorbet sai da máquina ainda perfumado. Quando a safra acaba, ele deixa a vitrine até o próximo verão.</p>
+    <ul class="estacao__lista">
+      <li><b>Manga &amp; pimenta rosa</b><span>out — jan</span></li>
+      <li><b>Mirtilo &amp; iogurte</b><span>nov — fev</span></li>
+      <li><b>Morango &amp; manjericão</b><span>volta em maio</span></li>
+    </ul>
+    <a class="btn btn--cheio" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Maracuj%C3%A1%20azedinho.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">Pedir pote de Maracujá</a>
+  </div>
+</section>
+
+<!-- 4. Monte seu pote -->
 <section class="pote-sec" id="como-pedir" aria-labelledby="pedir-titulo">
-  <div class="sec__cab" data-reveal>
-    <p class="rotulo"><span class="rotulo__n">02</span> Monte seu pote</p>
+  <div class="sec__cab" data-titulo>
+    <p class="rotulo"><span class="rotulo__n">04</span> Monte seu pote</p>
     <h2 id="pedir-titulo">Seu pote em três passos</h2>
   </div>
-  <ol class="passos">
-    <li data-reveal><span class="passos__n">01</span><h3>Escolha os sabores</h3><p>Até 2 no pote de 500 ml, até 3 no de 1 L. Pode misturar clássicos, frutas e especiais.</p></li>
-    <li data-reveal><span class="passos__n">02</span><h3>Toque em pedir</h3><p>A mensagem já vai pronta no WhatsApp, com tamanho e sabores.</p></li>
-    <li data-reveal><span class="passos__n">03</span><h3>Retire ou receba</h3><p>Retire sem fila ou receba no bairro, em caixa térmica, em até 40 min.</p></li>
-  </ol>
-  <form class="montador" id="montador" data-reveal onsubmit="return false">
+  <div class="pote-sec__guia">
+    <figure class="tamanhos-fig" data-bloco aria-hidden="true">
+      <span><img src="img/pote-morango.svg" width="400" height="480" alt="" loading="lazy" decoding="async"><small>500 ml</small></span>
+      <span><img src="img/pote-pistache.svg" width="400" height="480" alt="" loading="lazy" decoding="async"><small>1 litro</small></span>
+    </figure>
+    <ol class="passos">
+      <li data-bloco><span class="passos__n">01</span><h3>Escolha o tamanho</h3><p>500 ml leva até 2 sabores; 1 litro, até 3.</p></li>
+      <li data-bloco><span class="passos__n">02</span><h3>Escolha os sabores</h3><p>Misture clássicos, frutas e especiais. Com um especial, o pote fica R$ 6 mais caro.</p></li>
+      <li data-bloco><span class="passos__n">03</span><h3>Peça no WhatsApp</h3><p>A mensagem vai pronta, com tamanho e sabores. Retire sem fila ou receba no bairro em até 40 min.</p></li>
+    </ol>
+  </div>
+  <form class="montador" id="montador" onsubmit="return false">
     <fieldset class="montador__tamanhos">
       <legend>Tamanho do pote</legend>
       <label class="tamanho"><input type="radio" name="tamanho" value="500" checked><span><b>500 ml</b> até 2 sabores <em>R$ 42</em></span></label>
@@ -123,12 +177,12 @@
   </form>
 </section>
 
-<!-- 3. Catálogo -->
+<!-- 5. Catálogo -->
 <section class="catalogo" id="sabores" aria-labelledby="sabores-titulo">
-  <div class="catalogo__cab" data-reveal>
-    <p class="rotulo"><span class="rotulo__n">03</span> Vitrine de hoje · 18 sabores</p>
-    <h2 id="sabores-titulo">Dezoito sabores, uma vitrine que muda com a estação</h2>
-    <p class="catalogo__lead">Clássicos de base de leite, frutas em sorbet e especiais da casa. Toque em um sabor para ver ingredientes, origem e safra.</p>
+  <div class="catalogo__cab" data-titulo>
+    <p class="rotulo"><span class="rotulo__n">05</span> Vitrine de hoje · 18 sabores</p>
+    <h2 id="sabores-titulo">Sabores da casa</h2>
+    <p class="catalogo__lead">Dezoito sabores numa vitrine que muda com a estação: clássicos de base de leite, frutas em sorbet e especiais da casa. Toque em um sabor para ver ingredientes, origem e safra.</p>
   </div>
   <div class="filtros" role="group" aria-label="Filtrar sabores" data-reveal>
     <button type="button" class="pilula" aria-pressed="true" data-filtro="todos">Todos</button>
@@ -143,7 +197,7 @@
   <ul class="grade" id="grade">
 <!-- catalogo:inicio -->
     <li class="grade__grupo" data-cab="classico" data-reveal><h3>Clássicos</h3><p>Base de leite fresco e nata. Receitas que não saem da vitrine.</p></li>
-    <li class="cartao" data-id="fior-di-latte" data-grupo="classico" data-selos="" style="--bg:#F4EFE6;--scoop:#F1E6CF;--deep:#4A3F33" data-reveal>
+    <li class="cartao" data-id="fior-di-latte" data-grupo="classico" data-selos="" style="--bg:#F4EFE6;--scoop:#F1E6CF;--deep:#4A3F33">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-fior-di-latte.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">01</span> Clássico</span>
@@ -153,7 +207,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="pistache" data-grupo="classico" data-selos="" style="--bg:#E3ECD7;--scoop:#B7CE97;--deep:#2F3B26" data-reveal>
+    <li class="cartao" data-id="pistache" data-grupo="classico" data-selos="" style="--bg:#E3ECD7;--scoop:#B7CE97;--deep:#2F3B26">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-pistache.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">02</span> Clássico</span>
@@ -163,7 +217,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="avela" data-grupo="classico" data-selos="" style="--bg:#EFE4D8;--scoop:#C9A27E;--deep:#4A321F" data-reveal>
+    <li class="cartao" data-id="avela" data-grupo="classico" data-selos="" style="--bg:#EFE4D8;--scoop:#C9A27E;--deep:#4A321F">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-avela.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">03</span> Clássico</span>
@@ -173,7 +227,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="doce-de-leite" data-grupo="classico" data-selos="" style="--bg:#F6E8D9;--scoop:#E4BF94;--deep:#55371C" data-reveal>
+    <li class="cartao" data-id="doce-de-leite" data-grupo="classico" data-selos="" style="--bg:#F6E8D9;--scoop:#E4BF94;--deep:#55371C">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-doce-de-leite.webp" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">04</span> Clássico</span>
@@ -183,7 +237,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="cacau" data-grupo="classico" data-selos="vegano" style="--bg:#ECE1DA;--scoop:#94705E;--deep:#3A2419" data-reveal>
+    <li class="cartao" data-id="cacau" data-grupo="classico" data-selos="vegano" style="--bg:#ECE1DA;--scoop:#94705E;--deep:#3A2419">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-cacau.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">05</span> Clássico</span>
@@ -193,7 +247,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="cafe" data-grupo="classico" data-selos="" style="--bg:#EDE3DA;--scoop:#B48F74;--deep:#43301F" data-reveal>
+    <li class="cartao" data-id="cafe" data-grupo="classico" data-selos="" style="--bg:#EDE3DA;--scoop:#B48F74;--deep:#43301F">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-cafe.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">06</span> Clássico</span>
@@ -204,7 +258,7 @@
       </button>
     </li>
     <li class="grade__grupo" data-cab="fruta" data-reveal><h3>Frutas</h3><p>Sorbets e frutas no ponto, conforme a safra.</p></li>
-    <li class="cartao" data-id="morango" data-grupo="fruta" data-selos="vegano" style="--bg:#F9E1E3;--scoop:#F1AAB4;--deep:#5E2536" data-reveal>
+    <li class="cartao" data-id="morango" data-grupo="fruta" data-selos="vegano" style="--bg:#F9E1E3;--scoop:#F1AAB4;--deep:#5E2536">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-morango.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">07</span> Fruta</span>
@@ -214,7 +268,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="maracuja" data-grupo="fruta" data-selos="vegano estacao" style="--bg:#FBF0CD;--scoop:#F3D37C;--deep:#4F3D0C" data-reveal>
+    <li class="cartao" data-id="maracuja" data-grupo="fruta" data-selos="vegano estacao" style="--bg:#FBF0CD;--scoop:#F3D37C;--deep:#4F3D0C">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-maracuja.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">08</span> Fruta</span>
@@ -224,7 +278,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="limao" data-grupo="fruta" data-selos="vegano" style="--bg:#F5F4D6;--scoop:#EBE89E;--deep:#45431A" data-reveal>
+    <li class="cartao" data-id="limao" data-grupo="fruta" data-selos="vegano" style="--bg:#F5F4D6;--scoop:#EBE89E;--deep:#45431A">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-limao.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">09</span> Fruta</span>
@@ -234,7 +288,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="manga" data-grupo="fruta" data-selos="vegano estacao" style="--bg:#FCE7D3;--scoop:#F6BE8A;--deep:#5A3214" data-reveal>
+    <li class="cartao" data-id="manga" data-grupo="fruta" data-selos="vegano estacao" style="--bg:#FCE7D3;--scoop:#F6BE8A;--deep:#5A3214">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-manga.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">10</span> Fruta</span>
@@ -244,7 +298,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="mirtilo" data-grupo="fruta" data-selos="estacao" style="--bg:#E7E4F5;--scoop:#C4BCE6;--deep:#332C5E" data-reveal>
+    <li class="cartao" data-id="mirtilo" data-grupo="fruta" data-selos="estacao" style="--bg:#E7E4F5;--scoop:#C4BCE6;--deep:#332C5E">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-mirtilo.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">11</span> Fruta</span>
@@ -254,7 +308,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="morango-zero" data-grupo="fruta" data-selos="vegano zero" style="--bg:#FBE6E6;--scoop:#F2B7B9;--deep:#5C2A30" data-reveal>
+    <li class="cartao" data-id="morango-zero" data-grupo="fruta" data-selos="vegano zero" style="--bg:#FBE6E6;--scoop:#F2B7B9;--deep:#5C2A30">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-morango-zero.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">12</span> Fruta</span>
@@ -265,7 +319,7 @@
       </button>
     </li>
     <li class="grade__grupo" data-cab="especial" data-reveal><h3>Especiais</h3><p>Criações da casa. Acrescentam R$ 6 ao pote.</p></li>
-    <li class="cartao" data-id="goiaba-queijo" data-grupo="especial" data-selos="" style="--bg:#F8E2DE;--scoop:#F1DCC4;--deep:#5A2228" data-reveal>
+    <li class="cartao" data-id="goiaba-queijo" data-grupo="especial" data-selos="" style="--bg:#F8E2DE;--scoop:#F1DCC4;--deep:#5A2228">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-goiaba-queijo.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">13</span> Especial · +R$ 6</span>
@@ -275,7 +329,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="cheesecake" data-grupo="especial" data-selos="" style="--bg:#F3E3EC;--scoop:#EFD3DF;--deep:#4D2238" data-reveal>
+    <li class="cartao" data-id="cheesecake" data-grupo="especial" data-selos="" style="--bg:#F3E3EC;--scoop:#EFD3DF;--deep:#4D2238">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-cheesecake.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">14</span> Especial · +R$ 6</span>
@@ -285,7 +339,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="matcha" data-grupo="especial" data-selos="" style="--bg:#E1EBDB;--scoop:#A9C48A;--deep:#2E3D22" data-reveal>
+    <li class="cartao" data-id="matcha" data-grupo="especial" data-selos="" style="--bg:#E1EBDB;--scoop:#A9C48A;--deep:#2E3D22">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-matcha.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">15</span> Especial · +R$ 6</span>
@@ -295,7 +349,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="coco" data-grupo="especial" data-selos="vegano" style="--bg:#F2ECE3;--scoop:#E9DCC6;--deep:#45382A" data-reveal>
+    <li class="cartao" data-id="coco" data-grupo="especial" data-selos="vegano" style="--bg:#F2ECE3;--scoop:#E9DCC6;--deep:#45382A">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-coco.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">16</span> Especial · +R$ 6</span>
@@ -305,7 +359,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="banana" data-grupo="especial" data-selos="" style="--bg:#F7EBD3;--scoop:#EED39F;--deep:#4D3718" data-reveal>
+    <li class="cartao" data-id="banana" data-grupo="especial" data-selos="" style="--bg:#F7EBD3;--scoop:#EED39F;--deep:#4D3718">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-banana.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">17</span> Especial · +R$ 6</span>
@@ -315,7 +369,7 @@
         <span class="cartao__mais" aria-hidden="true">Ingredientes e origem <i>+</i></span>
       </button>
     </li>
-    <li class="cartao" data-id="cacau-zero" data-grupo="especial" data-selos="vegano zero" style="--bg:#E9E0DC;--scoop:#8A6A5C;--deep:#36231B" data-reveal>
+    <li class="cartao" data-id="cacau-zero" data-grupo="especial" data-selos="vegano zero" style="--bg:#E9E0DC;--scoop:#8A6A5C;--deep:#36231B">
       <button type="button" class="cartao__btn" aria-haspopup="dialog">
         <img class="cartao__pote" src="img/pote-cacau-zero.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
         <span class="cartao__meta"><span class="cartao__n">18</span> Especial · +R$ 6</span>
@@ -330,30 +384,76 @@
   <p class="catalogo__vazio" id="catalogo-vazio" hidden>Nenhum sabor com esse filtro hoje. <button type="button" class="link" data-filtro="todos">Ver todos</button></p>
 </section>
 
-<!-- 4. Feito aqui (seção calma) -->
-<section class="casa" id="a-casa" aria-labelledby="casa-titulo">
-  <div class="casa__texto" data-reveal>
-    <p class="rotulo"><span class="rotulo__n">04</span> Feito aqui</p>
-    <h2 id="casa-titulo">Pequenos lotes. Nada de estoque.</h2>
-    <p>Toda manhã a vitrine recomeça. Batemos poucas cubas, só com o que a feira trouxe, e o que sobra vira sobremesa da equipe. O pistache vem de Bronte, o cacau do sul da Bahia, a manga do Vale do São Francisco: cada sabor diz de onde veio e em que época está no ponto.</p>
+<!-- 6. O que vai no seu gelato? (faixa horizontal: rolagem no desktop, deslize no celular) -->
+<section class="ingredientes" id="ingredientes" aria-labelledby="ingr-titulo">
+  <div class="ingredientes__cab" data-titulo>
+    <span class="recorte recorte--a" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="img/ingredientes.svg#pistache-noz"/></svg></span>
+    <span class="recorte recorte--b" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="img/ingredientes.svg#morango"/></svg></span>
+    <p class="rotulo"><span class="rotulo__n">06</span> Da feira à cuba</p>
+    <h2 id="ingr-titulo">O que vai no seu gelato?</h2>
+    <p class="ingredientes__lead">Oito ingredientes, de onde vêm e em que sabor você prova cada um.</p>
   </div>
-  <dl class="casa__numeros">
-    <div data-reveal><dt>A primeira cuba sai da máquina</dt><dd>06h</dd></div>
-    <div data-reveal><dt>Por lote, no máximo</dt><dd>12 kg</dd></div>
-    <div data-reveal><dt>Corante ou aroma artificial</dt><dd>0</dd></div>
-  </dl>
-  <div class="estacao" data-reveal>
-    <h3>Na vitrine desta estação</h3>
-    <ul>
-      <li><b>Manga & pimenta rosa</b><span>out — jan</span></li>
-      <li><b>Mirtilo & iogurte</b><span>nov — fev</span></li>
-      <li><b>Maracujá azedinho</b><span>dez — mar</span></li>
-      <li><b>Morango & manjericão</b><span>volta em maio</span></li>
+  <div class="trilho">
+    <ul class="trilho__lista" id="trilho" tabindex="0" aria-label="Ingredientes da Nuvola">
+      <li class="ic" style="--c:#E3ECD7;--d:#2F3B26"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#pistache-noz"/></svg><h3>Pistache</h3><p class="ic__origem">Bronte, Sicília</p><p class="ic__uso">Vai no <b>Pistache siciliano</b></p></li>
+      <li class="ic" style="--c:#F9E1E3;--d:#5E2536"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#morango"/></svg><h3>Morango</h3><p class="ic__origem">Atibaia, São Paulo</p><p class="ic__uso">Vai no <b>Morango &amp; manjericão</b> e no <b>Morango zero</b></p></li>
+      <li class="ic" style="--c:#E6EEDD;--d:#2E3D22"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#manjericao"/></svg><h3>Manjericão</h3><p class="ic__origem">Horta da casa, colhido de manhã</p><p class="ic__uso">Vai no <b>Morango &amp; manjericão</b></p></li>
+      <li class="ic" style="--c:#FBF0CD;--d:#4F3D0C"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#maracuja"/></svg><h3>Maracujá azedo</h3><p class="ic__origem">Vale do Ribeira, São Paulo</p><p class="ic__uso">Vai no <b>Maracujá azedinho</b></p></li>
+      <li class="ic" style="--c:#E7E4F5;--d:#332C5E"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#mirtilo"/></svg><h3>Mirtilo</h3><p class="ic__origem">Serra da Mantiqueira</p><p class="ic__uso">Vai no <b>Mirtilo &amp; iogurte</b></p></li>
+      <li class="ic" style="--c:#F6E8D9;--d:#55371C"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#doce-gota"/></svg><h3>Doce de leite de tacho</h3><p class="ic__origem">Minas Gerais, tacho de cobre</p><p class="ic__uso">Vai no <b>Doce de leite &amp; flor de sal</b></p></li>
+      <li class="ic" style="--c:#EEF0F0;--d:#33403F"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#sal"/></svg><h3>Flor de sal</h3><p class="ic__origem">Salinas do Rio Grande do Norte</p><p class="ic__uso">Vai no <b>Pistache</b> e no <b>Doce de leite</b></p></li>
+      <li class="ic" style="--c:#ECE1DA;--d:#3A2419"><svg class="ic__img" viewBox="0 0 64 64" aria-hidden="true"><use href="img/ingredientes.svg#cacau-amendoa"/></svg><h3>Cacau fino</h3><p class="ic__origem">Sul da Bahia</p><p class="ic__uso">Vai no <b>Cacau 70%</b> e no <b>Cacau zero</b></p></li>
     </ul>
+    <div class="trilho__ctrl">
+      <button type="button" class="trilho__btn" data-dir="-1" aria-controls="trilho"><span class="sr">Ingrediente anterior</span><i aria-hidden="true">←</i></button>
+      <button type="button" class="trilho__btn" data-dir="1" aria-controls="trilho"><span class="sr">Próximo ingrediente</span><i aria-hidden="true">→</i></button>
+    </div>
   </div>
 </section>
 
-<!-- 5. Quem provou -->
+<!-- 7. Qual é o seu gelato de hoje? (4 painéis expansíveis) -->
+<section class="perfis" id="perfis" aria-labelledby="perfis-titulo">
+  <div class="sec__cab" data-titulo>
+    <p class="rotulo"><span class="rotulo__n">07</span> Quatro jeitos de gelato</p>
+    <h2 id="perfis-titulo">Qual é o seu gelato de hoje?</h2>
+  </div>
+  <div class="perfis__lista">
+    <article class="perfil" data-aberto style="--bg:#E3ECD7;--deep:#2F3B26">
+      <h3 class="perfil__cab"><button type="button" id="perfil-1-b" aria-expanded="true" aria-controls="perfil-1"><span class="perfil__nome">Cremoso</span><span class="perfil__sabor">Pistache siciliano</span><img class="perfil__pote" src="img/pote-pistache.svg" width="400" height="480" alt="" loading="lazy" decoding="async"></button></h3>
+      <div class="perfil__corpo" id="perfil-1" role="region" aria-labelledby="perfil-1-b">
+        <dl><div><dt>Textura</dt><dd>Densa e sedosa, derrete devagar na colher.</dd></div><div><dt>Ingrediente principal</dt><dd>Pasta pura de pistache de Bronte, tostado aqui.</dd></div></dl>
+        <a class="btn btn--cheio" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola%21%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Pistache%20siciliano.%20%28pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site%29">Pedir pote de Pistache</a>
+        <a class="perfil__link" href="#sabores" data-filtro="classico">Ver os clássicos no catálogo</a>
+      </div>
+    </article>
+    <article class="perfil" style="--bg:#F9E1E3;--deep:#5E2536">
+      <h3 class="perfil__cab"><button type="button" id="perfil-2-b" aria-expanded="false" aria-controls="perfil-2"><span class="perfil__nome">Frutado</span><span class="perfil__sabor">Morango &amp; manjericão</span><img class="perfil__pote" src="img/pote-morango.svg" width="400" height="480" alt="" loading="lazy" decoding="async"></button></h3>
+      <div class="perfil__corpo" id="perfil-2" role="region" aria-labelledby="perfil-2-b">
+        <dl><div><dt>Textura</dt><dd>Leve e úmida, com pedaços de fruta no ponto.</dd></div><div><dt>Ingrediente principal</dt><dd>Morango maduro de Atibaia e manjericão da horta.</dd></div></dl>
+        <a class="btn btn--cheio" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola%21%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Morango%20%26%20manjeric%C3%A3o.%20%28pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site%29">Pedir pote de Morango</a>
+        <a class="perfil__link" href="#sabores" data-filtro="fruta">Ver as frutas no catálogo</a>
+      </div>
+    </article>
+    <article class="perfil" style="--bg:#F8E2DE;--deep:#5A2228">
+      <h3 class="perfil__cab"><button type="button" id="perfil-3-b" aria-expanded="false" aria-controls="perfil-3"><span class="perfil__nome">Ousado</span><span class="perfil__sabor">Goiaba &amp; queijo</span><img class="perfil__pote" src="img/pote-goiaba-queijo.svg" width="400" height="480" alt="" loading="lazy" decoding="async"></button></h3>
+      <div class="perfil__corpo" id="perfil-3" role="region" aria-labelledby="perfil-3-b">
+        <dl><div><dt>Textura</dt><dd>Cremosa, com veios que puxam para o salgado.</dd></div><div><dt>Ingrediente principal</dt><dd>Goiabada cascão de Ponte Nova e queijo da Canastra.</dd></div></dl>
+        <a class="btn btn--cheio" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola%21%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Goiaba%20%26%20queijo.%20%28pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site%29">Pedir pote de Goiaba &amp; queijo</a>
+        <a class="perfil__link" href="#sabores" data-filtro="especial">Ver os especiais no catálogo</a>
+      </div>
+    </article>
+    <article class="perfil" style="--bg:#F5F4D6;--deep:#45431A">
+      <h3 class="perfil__cab"><button type="button" id="perfil-4-b" aria-expanded="false" aria-controls="perfil-4"><span class="perfil__nome">Refrescante</span><span class="perfil__sabor">Limão siciliano</span><img class="perfil__pote" src="img/pote-limao.svg" width="400" height="480" alt="" loading="lazy" decoding="async"></button></h3>
+      <div class="perfil__corpo" id="perfil-4" role="region" aria-labelledby="perfil-4-b">
+        <dl><div><dt>Textura</dt><dd>Sorbet limpo, sem leite, que refresca o paladar.</dd></div><div><dt>Ingrediente principal</dt><dd>Suco e raspas de limão siciliano do interior paulista.</dd></div></dl>
+        <a class="btn btn--cheio" href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola%21%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Lim%C3%A3o%20siciliano.%20%28pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site%29">Pedir pote de Limão</a>
+        <a class="perfil__link" href="#sabores" data-filtro="vegano">Ver os veganos no catálogo</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Quem provou -->
 <section class="provas" aria-labelledby="provas-titulo">
   <div class="provas__nota" data-reveal>
     <p class="provas__num">4,9</p>
@@ -366,9 +466,9 @@
   </ul>
 </section>
 
-<!-- 6. FAQ + CTA final -->
+<!-- 8. FAQ -->
 <section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
-  <div class="sec__cab" data-reveal><p class="rotulo"><span class="rotulo__n">06</span> Dúvidas</p><h2 id="duvidas-titulo">Antes de pedir</h2></div>
+  <div class="sec__cab" data-titulo><p class="rotulo"><span class="rotulo__n">08</span> Dúvidas</p><h2 id="duvidas-titulo">Antes de pedir</h2></div>
   <div class="faq">
     <details data-reveal><summary>Chega derretido?</summary><div><p>Não. Vai em caixa térmica com gelo seco e chega em até 40 min no bairro. Em casa, guarde no congelador e deixe 5 min fora antes de servir.</p></div></details>
     <details data-reveal><summary>Quanto tempo dura no congelador?</summary><div><p>Até 30 dias fechado. Depois de aberto, o ideal é consumir em 7 dias.</p></div></details>
@@ -376,15 +476,27 @@
     <details data-reveal><summary>Qual a área de entrega?</summary><div><p>Até 4 km da loja. Fora disso, retire sem fila no balcão.</p></div></details>
     <details data-reveal><summary>Posso encomendar para festa?</summary><div><p>Sim. Para mais de 5 litros, peça com 48 h de antecedência pelo WhatsApp.</p></div></details>
   </div>
-  <div class="final" data-reveal>
-    <p class="final__titulo">Qual sabor vai hoje?</p>
-    <div class="final__acoes"><a class="btn btn--cheio" data-v-final href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Pistache%20siciliano.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">Pedir pote de <span data-v-final-n>Pistache</span></a><a class="btn btn--linha" href="#como-pedir">Montar meu pote</a></div>
+</section>
+
+<!-- 9. Fecho: Leve a Nuvola pra casa -->
+<section class="levar" id="levar" aria-labelledby="levar-titulo">
+  <div class="levar__potes" aria-hidden="true">
+    <img class="levar__pote" data-lado="a" src="img/pote-morango.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+    <img class="levar__pote levar__pote--meio" data-v-final-img src="img/pote-pistache.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
+    <img class="levar__pote" data-lado="b" src="img/pote-maracuja.svg" width="400" height="480" alt="" loading="lazy" decoding="async">
   </div>
+  <h2 class="levar__titulo" id="levar-titulo">Leve a Nuvola pra casa</h2>
+  <p class="levar__sub">Potes de 500 ml e 1 litro, montados do seu jeito e entregues em caixa térmica.</p>
+  <div class="levar__acoes">
+    <a class="btn btn--montar" href="#como-pedir">Montar meu pote</a>
+    <a class="btn btn--linha" data-v-final href="https://wa.me/5511900000000?text=Ol%C3%A1%2C%20Nuvola!%20Quero%20encomendar%20um%20pote%20de%20500%20ml%20com%20Pistache%20siciliano.%20(pedido%20de%20demonstra%C3%A7%C3%A3o%20feito%20pelo%20site)">Pedir pote de <span data-v-final-n>Pistache</span></a>
+  </div>
+  <p class="aviso-demo">Demonstração: o WhatsApp usa um número fictício.</p>
 </section>
 </main>
 
 <footer class="rodape">
-  <p class="logo">nuvola</p>
+  <p class="rodape__assinatura"><span>nuvola</span></p>
   <p>Rua das Amoreiras, 210 · São Paulo · Ter a dom, 12h–22h</p>
   <p class="rodape__demo"><b>Site de demonstração.</b> Marca, endereço, telefone, preços e avaliações são fictícios.</p>
 </footer>

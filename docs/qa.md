@@ -1,27 +1,29 @@
-# QA consolidado — v0.1 (pré-revisão do David)
+# QA consolidado — rodada 2 (2026-12-03)
 
-Revisão dupla com subagentes independentes (QA Técnico: docs/qa-tecnico.md · Conversão: docs/qa-conversao.md), feita no commit 45ca421, sem um ler o outro. Medições em **emulação** (Chromium headless, Playwright, 360×800 e 1440×900); sem aparelho real, sem leitor de tela, sem medição de fps.
+Revisão dupla independente: QA Técnico (`docs/qa-tecnico.md`) e Revisor de Impacto (`docs/qa-impacto.md`), subagentes que não construíram o site e não leram o parecer um do outro.
 
-## Corrigido (commit 46621a1 e seguinte)
-| Origem | Gravidade | Achado | Correção |
-|---|---|---|---|
-| Técnico | crítico | Anel de foco na cor do texto, invisível nos botões cheios (1,0–1,28:1) | Anel em tinta + halo claro de 6 px; nas seções escuras, anel creme + halo escuro |
-| Conversão | crítico | O estado vazio mandava "tocar no sabor do topo", o que não adiciona nada ao pote | Texto novo ("toque em um sabor do catálogo e em Adicionar ao meu pote"); ordem Hero → Sabores → Monte seu pote |
-| Técnico | importante | Foco escondido sob o cabeçalho fixo e a barra "Meu pote" | `scroll-padding: 84px 0 96px` |
-| Ambos | importante | Especial: texto dizia "+R$ 6 por pote", mas o código cobrava por sabor | Agora é +R$ 6 por pote quando houver especial (máx. R$ 80 = faixa do JSON-LD) |
-| Técnico | importante | Trocar de 1 L para 500 ml tirava um sabor sem aviso | Aviso em `role=status` ("tiramos X") |
-| Técnico | importante | Cores animando na troca (contra a Ficha R1) | Transições de cor removidas; só transform/opacity |
-| Conversão | importante | Montador vazio antes do catálogo; botão ativo com 0 sabores | Seções reordenadas; sem sabores, o botão vira "Escolher sabores" (âncora) |
-| Conversão | importante | Sazonalidade contraditória em dezembro | Selos e lista da estação revistos (manga, mirtilo, maracujá; morango "volta em maio") |
-| Conversão | importante | Primeira tela sem entrega/prazo | Linha "Entrega no bairro em até 40 min, em caixa térmica" no hero |
-| Conversão | importante | Aviso de demonstração escondido no celular | Aviso visível no hero em todas as larguras |
-| Conversão | importante | CTA final só rolava até o montador | CTA final pede o sabor ativo direto no WhatsApp + "Montar meu pote" |
-| Conversão | importante (parcial) | Acabamento abaixo de "tipo Awwwards" | Feito: seções numeradas (acabamento da B), grão sutil no hero, catálogo em fileiras de cardápio (6 por grupo, ≥ 1280 px). **Pendente:** ilustrações de ingredientes na cena e potes mais diferenciados (Cacau/Café/Avelã) — proposto ao David como item de revisão |
-| Técnico | sugestão | Número do seletor/erro com opacity .7 (4,3:1) | Opacity removida |
+## Números
+- teste-r1 13/13 · `npm run qa` 0 crítico / 0 importante (1 sugestão legítima: topo difere por causa da flutuação).
+- fps: desktop 1440 média 60 (p5 ≥ 59,5) em abertura, trocas e rolagem; celular CPU 4× média 56–60.
+- JS 66,8 KB gzip (orçamento 120). Trecho preso único: 164 vh (12,6 % da página).
+- Nota Awwwards (Revisor de Impacto): **8,0** (Design 8,3 · Usabilidade 7,8 · Criatividade 7,6 · Conteúdo 8,2), meta ≥ 8.
 
-## Reteste
-- `npm run qa` (46621a1): 0 crítico, 0 importante, 1 sugestão (diferença de pixel na volta ao topo; captura conferida, sem diferença visível).
-- `scripts/teste-r1.mjs`: 13/13 OK (atrasada, quebrada, toques rápidos, rápidos + quebrada, teclado, filtros, gaveta com Esc e retorno de foco, limite do pote, mensagem do WhatsApp).
+## Corrigido depois das revisões
+| Origem | Achado | Correção |
+|---|---|---|
+| Técnico (importante) | Pote duplicado e meio transparente nos primeiros ~45 px de rolagem | Troca seca hero → viajante → selo (sem crossfade); conferido: 0 quadros duplos |
+| Técnico (importante) | Salto ao entrar/sair do trecho preso da faixa | Tirado `anticipatePin`; rastreio por quadro com roda do mouse: entra e sai sem salto. O CLS medido vem da troca para `fixed` do próprio pino (sem deslocamento visual) |
+| Técnico (importante) | Perna do "g" cortada na máscara por linha (celular) | Folga da máscara 0,14 → 0,26 em |
+| Técnico (sugestão) | Painéis sem nenhum aberto ao alargar a tela | Ao passar para ≥ 960 px, abre o primeiro |
+| Técnico (sugestão) | Rótulo "role para o lado" no modo preso | Rótulo neutro |
+| Impacto | Morango sobre o título "gelato?" | Recortes reposicionados (desktop e celular) |
+| Impacto | Miolo monótono (4 seções creme seguidas) | Painéis sobre fundo cacau |
+| Impacto | Painel sem ação de compra | "Pedir pote de …" no painel aberto + link para o catálogo; altura 460 px |
+| Impacto | Dois botões com o mesmo peso no fecho | "Montar meu pote" preenchido; no hover/foco esvazia (troca de contraste) |
+| Impacto | Copy fraca | "Quatro jeitos de gelato"; novo subtítulo dos ingredientes |
+| Impacto | Pote invisível no painel aberto | Já corrigido antes do parecer (largura absoluta em px) |
 
-## Restante (sugestões, não bloqueiam)
-Ver as sugestões de docs/qa-tecnico.md e docs/qa-conversao.md: ilustração de ingredientes, imagem na seção "Feito aqui", fontes auto-hospedadas (125 KB externos), teste em aparelho real.
+## Fica como está (registrado)
+- Ordem de Tab no hero: CTAs antes do seletor (vem da R1, ordem do conteúdo).
+- Transição de `color` no `.btn--montar` (curta, só no hover/foco) e `grid-template-columns` nos painéis: exceções registradas no roteiro, fps 60.
+- Abertura no celular com CPU 4×: p5 29,9 num único quadro inicial; média 55,7.

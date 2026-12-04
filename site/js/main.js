@@ -2,6 +2,7 @@
 import { SABORES, DESTAQUES, GRUPOS, SELOS, PRECO, preco500, poteSrc } from './sabores.js';
 import { iniciarLenis, gsap } from './motion/base.js';
 import { iniciarHero, passagem, encerrarTroca } from './motion/hero.js';
+import { iniciarSecoes, aoFiltrar } from './motion/secoes.js';
 
 window.__nuvolaOk = true;
 iniciarLenis();
@@ -36,7 +37,7 @@ const campo = (k) => $$(`[data-v="${k}"]`, hero);
 const potes = { a: $('[data-pote="a"]', hero), b: $('[data-pote="b"]', hero) };
 const camadas = { a: $('[data-camada="a"]', hero), b: $('[data-camada="b"]', hero) };
 const palavra = $('.palavra__txt', hero);
-const final = $('.final');
+const final = $('.levar');
 let pedido = 0, exibida = DESTAQUES[0].id, poteAtivo = 'a', camadaAtiva = 'a';
 
 const marcar = (id, attr) => botoes.forEach((b) => b.toggleAttribute(attr, b.dataset.id === id));
@@ -54,7 +55,14 @@ function dados(s) {
   hero.style.setProperty('--bg', s.bg); hero.style.setProperty('--deep', s.deep);
   topo.style.setProperty('--deep', s.deep);
   if (final) { final.style.setProperty('--bg', s.bg); final.style.setProperty('--deep', s.deep);
-    $('[data-v-final]').href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`); $('[data-v-final-n]').textContent = s.curto; }
+    $('[data-v-final]').href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`); $('[data-v-final-n]').textContent = s.curto;
+    // fecho: o sabor escolhido no hero fica no meio; os laterais são dois outros destaques
+    $('[data-v-final-img]').src = poteSrc(s);
+    const outros = DESTAQUES.filter((x) => x !== s);
+    $$('.levar__pote[data-lado]').forEach((img, k) => (img.src = poteSrc(outros[k]))); }
+  // o pote que viaja até "Feito aqui" é sempre o ativo
+  $$('.casa__pote, .viajante').forEach((img) => (img.src = poteSrc(s)));
+  document.documentElement.style.setProperty('--cena', s.bg);
   document.querySelector('meta[name="theme-color"]').content = s.bg;
   campo('num').forEach((e) => (e.textContent = String(i + 1).padStart(2, '0')));
   campo('grupo').forEach((e) => (e.textContent = g1[s.grupo]));
@@ -131,6 +139,7 @@ botoes.forEach((b, i) => {
 addEventListener('load', () => setTimeout(() => DESTAQUES.slice(1).forEach((s) => { const i = new Image(); i.src = poteSrc(s); }), 600));
 
 iniciarHero(hero);
+iniciarSecoes();
 
 /* ---------- 2. Monte seu pote ---------- */
 const form = $('#montador'), lista = $('#montador-lista'), vazio = $('#montador-vazio'), conta = $('#montador-conta');
@@ -191,6 +200,7 @@ function filtrar(f) {
   contaCat.textContent = `${n} ${n === 1 ? 'sabor' : 'sabores'}${rot}`;
   vazioCat.hidden = n > 0;
   $$('.grade__grupo').forEach((g) => { g.hidden = !cartoes.some((c) => !c.hidden && c.dataset.grupo === g.dataset.cab); });
+  aoFiltrar(cartoes.filter((c) => !c.hidden));
 }
 $$('[data-filtro]').forEach((p) => p.addEventListener('click', () => filtrar(p.dataset.filtro)));
 
@@ -218,6 +228,46 @@ dlg.addEventListener('close', () => { origem?.focus(); });
 dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-fechar]')) fecharDetalhe(); });
 $('#detalhe-add').addEventListener('click', () => { const r = adicionar(atual); dStatus.textContent = r.msg; });
 cartoes.forEach((c) => $('.cartao__btn', c).addEventListener('click', (e) => abrirDetalhe(c.dataset.id, e.currentTarget)));
+
+/* ---------- 6. Faixa de ingredientes: botões do deslize (celular, tablet e movimento reduzido) ---------- */
+const trilho = $('#trilho');
+if (trilho) {
+  const setas = $$('.trilho__btn');
+  const passo = () => $('.ic', trilho).getBoundingClientRect().width + 12;
+  const limites = () => {
+    setas[0].setAttribute('aria-disabled', trilho.scrollLeft < 4);
+    setas[1].setAttribute('aria-disabled', trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4);
+  };
+  setas.forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    trilho.scrollBy({ left: passo() * Number(b.dataset.dir), behavior: reduzido.matches ? 'auto' : 'smooth' });
+  }));
+  trilho.addEventListener('scroll', limites, { passive: true }); addEventListener('resize', limites); limites();
+}
+
+/* ---------- 7. Qual é o seu gelato de hoje? (um painel aberto por vez) ---------- */
+const perfis = $$('.perfil'), listaPerfis = $('.perfis__lista');
+if (perfis.length) {
+  $('.perfis').classList.add('perfis--js');
+  const largo = matchMedia('(min-width: 960px)'), mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  const abrirPerfil = (alvo, doToque) => {
+    const jaAberto = alvo.hasAttribute('data-aberto');
+    if (jaAberto && (largo.matches || !doToque)) return; // no desktop sempre fica um aberto
+    perfis.forEach((p) => {
+      const sim = p === alvo && !jaAberto;
+      p.toggleAttribute('data-aberto', sim); $('.perfil__cab button', p).setAttribute('aria-expanded', sim);
+    });
+    listaPerfis.style.setProperty('--cols', perfis.map((p) => (p.hasAttribute('data-aberto') ? '3fr' : '1fr')).join(' '));
+  };
+  perfis.forEach((p) => {
+    const b = $('.perfil__cab button', p);
+    b.addEventListener('click', () => abrirPerfil(p, true));
+    b.addEventListener('focus', () => largo.matches && abrirPerfil(p));
+    p.addEventListener('mouseenter', () => largo.matches && mouse.matches && abrirPerfil(p));
+  });
+  // ao alargar a tela com todos fechados, o desktop volta a ter um painel aberto
+  largo.addEventListener('change', () => { if (largo.matches && !perfis.some((p) => p.hasAttribute('data-aberto'))) abrirPerfil(perfis[0]); });
+}
 
 /* ---------- Revelações por seção ---------- */
 if (document.documentElement.classList.contains('mov')) {
