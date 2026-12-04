@@ -1,7 +1,7 @@
 # Estado — lp-gelateria
 
 - Skill: landing-page-studio **2026-12-03 r4**
-- Modo: **Computador** · Git local (main), sem remoto
+- Modo: **Computador** · GitHub: davidgustavocoder/nuvola (público) · Publicado: https://nuvola-kappa.vercel.app (Vercel, deploy a cada push na main)
 - Tipo: DEMO · Intensidade: **conduzido** desde a rodada 2 (lp-motion-studio pedida pelo nome) · antes: efeito isolado (R1)
 Porta: 5510
 - Stack: Vite 8 (raiz site/, saída dist/, estáticos em site/public/) + GSAP 3.15 + Lenis 1.3. Dev: npm run dev (porta 5510). fps: npm run fps.
@@ -25,4 +25,5 @@ Revisão 3 (pedido do David, 26 marcações; além das 2 rodadas do contrato) ap
 - Nenhuma (licença das fotos de ingredientes confirmada pelo David em 2026-12-04).
 
 ## Próximo passo
+- No portfólio desde 2026-12-04 (site-portfolio, ficha 'nuvola'; capturas por scripts/portfolio.mjs).
 O David aprova a revisão 3. Depois vem a Etapa 7: entrega, README, reel e propostas para o cofre.
