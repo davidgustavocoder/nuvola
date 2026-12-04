@@ -7,3 +7,8 @@ docs/qa-auto/*
 !docs/qa-auto/v1.0/
 .vscode/*
 !.vscode/extensions.json
+dist/
+materiais/3d/
+materiais/video/
+docs/reel/
+docs/shots/

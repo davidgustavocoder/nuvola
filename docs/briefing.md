@@ -48,3 +48,8 @@ Nenhuma foto (DEMO). **Caminho:** produto em **composição própria SVG/CSS** (
 - Seções: Hero (R1) · Como encomendar · Catálogo · Feito aqui (processo, seção calma) · Quem provou (depoimentos fictícios) · FAQ + CTA final/rodapé = 6.
 - Preços fictícios: 500 ml R$ 42 · 1 L R$ 74 (especiais +R$ 6).
 - Localização fictícia: São Paulo, bairro arborizado ("Rua das Amoreiras, 210 — demo").
+
+## Rodada 2 (2026-12-03)
+- O David pediu 13 prompts de animação e a lp-motion-studio pelo nome: intensidade passa a **conduzido**.
+- Exceção de DEMO ao contrato: a página passa de 6 para cerca de 9 seções; conta como a rodada 2 de 2 (última).
+- Assets novos: ilustração SVG própria (escolha do David); fotos só onde ele mandar (doce de leite; pistache recebido na conversa).

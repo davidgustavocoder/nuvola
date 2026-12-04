@@ -1,11 +1,12 @@
 // Recorta o fundo branco de uma foto de pote e encaixa no quadro 400×480 (2x) dos potes SVG.
-// Uso: node scripts/recortar-foto.mjs materiais/<foto> site/assets/img/pote-<id>.webp
+// Uso: node scripts/recortar-foto.mjs materiais/<foto> site/public/img/pote-<id>.webp <cor-deep>
+// A sombra fica embutida na imagem (mesma dos SVGs: deep a 22%), para o navegador não recalcular filtro durante a passagem.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
-const [src, dst] = process.argv.slice(2);
+const [src, dst, deep = '#55371C'] = process.argv.slice(2);
 const b64 = fs.readFileSync(src).toString('base64');
 const b = await chromium.launch(); const p = await b.newPage();
-const url = await p.evaluate(async (b64) => {
+const url = await p.evaluate(async ([b64, deep]) => {
   const img = new Image(); img.src = `data:image/webp;base64,${b64}`; await img.decode();
   const W = img.naturalWidth, H = img.naturalHeight;
   const c = new OffscreenCanvas(W, H), x = c.getContext('2d'); x.drawImage(img, 0, 0);
@@ -41,9 +42,10 @@ const url = await p.evaluate(async (b64) => {
   // quadro 800×960: base do pote em y=892 (como o SVG), altura do conteúdo ~640 px, centrado
   const out = new OffscreenCanvas(800, 960), o = out.getContext('2d');
   const s = 610 / (y1 - y0), w = (x1 - x0) * s, h = (y1 - y0) * s;
+  o.shadowColor = deep + '38'; o.shadowBlur = 42; o.shadowOffsetY = 34;
   o.drawImage(c, x0, y0, x1 - x0, y1 - y0, 400 - w / 2, 892 - h, w, h);
   const blob = await out.convertToBlob({ type: 'image/webp', quality: 0.86 });
   const r = new FileReader(); return await new Promise((ok) => { r.onload = () => ok(r.result); r.readAsDataURL(blob); });
-}, b64);
+}, [b64, deep]);
 fs.writeFileSync(dst, Buffer.from(url.split(',')[1], 'base64')); await b.close();
 console.log(dst, fs.statSync(dst).size, 'bytes');

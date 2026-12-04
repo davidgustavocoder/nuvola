@@ -1,7 +1,10 @@
-// Nuvola (DEMO) — interações. Sem dependências.
+// Nuvola (DEMO) — interações. Movimento em js/motion/ (GSAP + Lenis, modo carregado).
 import { SABORES, DESTAQUES, GRUPOS, SELOS, PRECO, preco500, poteSrc } from './sabores.js';
+import { iniciarLenis, gsap } from './motion/base.js';
+import { iniciarHero, passagem, encerrarTroca } from './motion/hero.js';
 
 window.__nuvolaOk = true;
+iniciarLenis();
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const porId = Object.fromEntries(SABORES.map((s) => [s.id, s]));
@@ -32,7 +35,7 @@ const botoes = $$('[role="radio"]', grupo);
 const campo = (k) => $$(`[data-v="${k}"]`, hero);
 const potes = { a: $('[data-pote="a"]', hero), b: $('[data-pote="b"]', hero) };
 const camadas = { a: $('[data-camada="a"]', hero), b: $('[data-camada="b"]', hero) };
-const palavra = $('.hero__palavra', hero);
+const palavra = $('.palavra__txt', hero);
 const final = $('.final');
 let pedido = 0, exibida = DESTAQUES[0].id, poteAtivo = 'a', camadaAtiva = 'a';
 
@@ -40,15 +43,14 @@ const marcar = (id, attr) => botoes.forEach((b) => b.toggleAttribute(attr, b.dat
 function marcarSelecionada(id) {
   botoes.forEach((b) => { const sim = b.dataset.id === id; b.setAttribute('aria-checked', sim); b.tabIndex = sim ? 0 : -1; });
 }
-function aplicarCena(s, img) {
+// Dados da cena: cor, sabor, preço e destino do CTA mudam juntos, num único ponto da passagem.
+function dados(s) {
   const i = DESTAQUES.indexOf(s);
-  // fundo: a nova camada entra por cima em opacity; a antiga sai depois
   const novaC = camadaAtiva === 'a' ? 'b' : 'a', velhaC = camadaAtiva;
   camadas[novaC].style.background = s.bg; camadas[novaC].style.zIndex = 1; camadas[velhaC].style.zIndex = 0;
   camadas[novaC].setAttribute('data-ativa', '');
   setTimeout(() => { if (camadaAtiva === novaC) camadas[velhaC].removeAttribute('data-ativa'); }, 480);
   camadaAtiva = novaC;
-  // texto e ação: tudo da mesma variante, no mesmo quadro
   hero.style.setProperty('--bg', s.bg); hero.style.setProperty('--deep', s.deep);
   topo.style.setProperty('--deep', s.deep);
   if (final) { final.style.setProperty('--bg', s.bg); final.style.setProperty('--deep', s.deep);
@@ -62,71 +64,25 @@ function aplicarCena(s, img) {
   campo('curto').forEach((e) => (e.textContent = s.curto));
   campo('cta').forEach((e) => (e.href = wa(`Quero encomendar um pote de 500 ml com ${s.nome}.`)));
   campo('selo').forEach((e) => (e.textContent = real(preco500(s))));
-  // pote: o novo já está decodificado; o antigo sai pelo lado, inclinado, e o novo entra pelo outro (Ficha R1)
-  const novoP = poteAtivo === 'a' ? 'b' : 'a', velhoP = potes[poteAtivo];
-  const n = potes[novoP];
-  n.getAnimations().forEach((a) => a.cancel()); velhoP.getAnimations().forEach((a) => a.cancel());
-  n.src = img.src; n.alt = `Pote de gelato sabor ${s.nome}`; n.removeAttribute('aria-hidden'); n.hidden = false;
-  velhoP.alt = ''; velhoP.setAttribute('aria-hidden', 'true');
+  palavra.textContent = s.curto;
+}
+const usos = { fundo: $('[data-plano="fundo"] use', hero), frente: $('[data-plano="frente"] use', hero) };
+const trocarIngredientes = (s) => Object.entries(usos).forEach(([k, u]) => u.setAttribute('href', `img/ingredientes.svg#${s.ingr[k]}`));
+function aplicarCena(s, img, dir) {
+  encerrarTroca(); // uma troca ainda em curso termina na hora: a última escolha vence
+  const novoP = poteAtivo === 'a' ? 'b' : 'a', velhoP = potes[poteAtivo], n = potes[novoP];
+  n.src = img.src; n.hidden = false;
   poteAtivo = novoP;
-  if (reduzido.matches) {
-    velhoP.hidden = true;
-    palavra.firstElementChild.textContent = s.curto;
-    trocarIngredientes(s);
-    return;
-  }
-  const largo = innerWidth >= 960, k = largo ? 1 : 0.6;
-  velhoP.animate([{ transform: 'none', opacity: 1, offset: 0 }, { opacity: 1, offset: .35 }, { transform: `translate(${-78 * k}%, ${-16 * k}%) rotate(-16deg) scale(.86)`, opacity: 0, offset: 1 }],
-    { duration: 380, easing: 'cubic-bezier(.55,0,.8,.25)', fill: 'forwards' })
-    .finished.then(() => { if (velhoP !== potes[poteAtivo]) velhoP.hidden = true; }).catch(() => {});
-  n.animate([{ transform: `translate(${70 * k}%, ${20 * k}%) rotate(14deg) scale(.9)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-    { duration: 760, delay: 160, easing: 'cubic-bezier(.3,1.4,.55,1)', fill: 'backwards' });
-  // selo: estoura e volta inclinado
-  selo.getAnimations().forEach((a) => a.cancel());
-  selo.animate([{ transform: 'rotate(-40deg) scale(.2)', opacity: 0 }, { transform: 'rotate(-12deg) scale(1)', opacity: 1 }],
-    { duration: 520, delay: 380, easing: 'cubic-bezier(.3,1.6,.55,1)', fill: 'backwards' });
-  // palavra gigante: a antiga sobe e some, a nova sobe de baixo
-  const w = palavra.firstElementChild;
-  w.getAnimations().forEach((a) => a.cancel());
-  const saiW = w.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-40%)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-  saiW.finished.then(() => {
-      w.textContent = s.curto; saiW.cancel();
-      w.animate([{ transform: 'translateY(40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.2,.7,.1,1)' });
-    }).catch(() => { w.textContent = s.curto; });
-  // texto do sabor: entra pela esquerda
-  $('.hero__sabor', hero).animate([{ transform: 'translateX(-18px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'backwards' });
-  trocarIngredientes(s);
-}
-// ingredientes: os antigos saem para fora, os novos estouram em sequência
-const ingrs = $$('.ingr', hero), selo = $('.hero__selo', hero);
-function trocarIngredientes(s) {
-  const usar = (el, i) => el.querySelector('use').setAttribute('href', `assets/img/ingredientes.svg#${s.ingr[i]}`);
-  if (reduzido.matches) { ingrs.forEach(usar); return; }
-  ingrs.forEach((el, i) => {
-    el.getAnimations().filter((a) => !(a instanceof CSSAnimation)).forEach((a) => a.cancel());
-    const svg = el.firstElementChild;
-    svg.getAnimations().forEach((a) => a.cancel());
-    const dx = i === 1 ? 60 : -60;
-    const sai = svg.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}%, -30%) scale(.3) rotate(-60deg)`, opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-    sai.finished.then(() => {
-        usar(el, i); sai.cancel();
-        svg.animate([{ transform: 'scale(0) rotate(90deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: 280 + i * 90, easing: 'cubic-bezier(.3,1.7,.55,1)', fill: 'backwards' });
-      }).catch(() => usar(el, i));
+  passagem({ velho: velhoP, novo: n, dir,
+    aoCruzar: () => {
+      dados(s);
+      n.alt = `Pote de gelato sabor ${s.nome}`; n.removeAttribute('aria-hidden');
+      velhoP.alt = ''; velhoP.setAttribute('aria-hidden', 'true');
+    },
+    ingredientes: () => trocarIngredientes(s),
+    aoTerminar: () => { if (velhoP !== potes[poteAtivo]) { velhoP.hidden = true; gsap.set(velhoP, { clearProps: 'transform,opacity' }); } },
   });
 }
-// profundidade: as camadas acompanham o cursor (só desktop com ponteiro fino)
-const ponteiro = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 960px)');
-let quadro = 0;
-hero.addEventListener('pointermove', (e) => {
-  if (!ponteiro.matches || reduzido.matches || quadro) return;
-  quadro = requestAnimationFrame(() => {
-    quadro = 0;
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-    hero.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-  });
-});
-hero.addEventListener('pointerleave', () => { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
 // flutuação contínua: botão de pausa (WCAG 2.2.2); pausa fora da tela e com a aba oculta
 const pausa = $('.hero__pausa', hero);
 let pausadoPeloUsuario = false, heroVisivel = true;
@@ -157,9 +113,10 @@ async function selecionar(id) {
     aviso.textContent = `Não foi possível carregar ${s.nome}. Mostrando ${porId[exibida].nome}.`;
     return;
   }
+  const dir = DESTAQUES.indexOf(s) >= DESTAQUES.indexOf(porId[exibida]) ? 1 : -1;
   exibida = id;
   marcarSelecionada(id);
-  aplicarCena(s, img);
+  aplicarCena(s, img, dir);
 }
 botoes.forEach((b, i) => {
   b.addEventListener('click', () => selecionar(b.dataset.id));
@@ -172,6 +129,8 @@ botoes.forEach((b, i) => {
 });
 // pré-carrega os 6 potes do seletor depois da primeira pintura
 addEventListener('load', () => setTimeout(() => DESTAQUES.slice(1).forEach((s) => { const i = new Image(); i.src = poteSrc(s); }), 600));
+
+iniciarHero(hero);
 
 /* ---------- 2. Monte seu pote ---------- */
 const form = $('#montador'), lista = $('#montador-lista'), vazio = $('#montador-vazio'), conta = $('#montador-conta');
