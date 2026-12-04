@@ -12,6 +12,7 @@ Porta: 5510
 Revisão 3 (pedido do David, 26 marcações; além das 2 rodadas do contrato) aplicada e testada. Aguardando a aprovação do David.
 
 ## Feito
+- Revisão 3, complemento (2026-12-04): recortes originais do David (pistache-noz, pistache-grao, maracuja, maracuja-sementes) em WebP transparente no hero, na estação e na faixa. Não sobrou nenhum SVG de ingrediente. A fruta da estação cobre até ~10% da caixa do pote lateral, só no canto da base. teste-r3 39/39, teste-r1 13/13, build e qa 0/0.
 - Revisão 3 (2026-12-04): 18 potes fotográficos em todo o site, com recortes fotográficos de ingredientes (pistache e maracujá continuam ilustrados, ver docs/assets.md). Estação virou carrossel de 3 potes com tema comum (site/js/tema.js). "+" no catálogo, miniaturas no pedido, espaços na barra e painel do pedido fixo até a grade. Também: avaliações com estrelas, ondas, recortes flutuando, pausa única (site/js/boias.js) e reduzido ao vivo. Resultados: teste-r3 39/39, teste-r1 13/13, qa 0/0 (1 sugestão legítima), fps desktop 60 e celular 4× 56–60. Evidências em docs/entrega-r3/ e docs/qa-auto/r3/; gravação em docs/reel/estacao-e-pedido.webm.
 - Etapa 3: direção A escolhida pelo David (com acabamento tipográfico/catálogo editorial da B; refs. de princípio Dondoli, La Cremeria de Cádiz, Messina). Direções e capturas guardadas em direcoes/ e docs/direcoes-capturas/.
 - Etapa 3.5/4: site/ completo; teste R1 (scripts/teste-r1.mjs) 13/13 OK; npm run qa 0 crítico / 0 importante (commit 45ca421).
@@ -21,7 +22,6 @@ Revisão 3 (pedido do David, 26 marcações; além das 2 rodadas do contrato) ap
 - Rodada 1: hero flutuante, troca lateral, ingredientes, selo, mini-potes, foto do Doce de leite, destaque dos cartões, ordem pote → sabores. teste-r1 13/13, npm run qa 0 crítico / 0 importante (1 sugestão: topo difere por causa da flutuação, legítimo).
 
 ## Pendências
-- Pistache e maracujá: sem foto com licença limpa (as referências eram prévias com marca d'água). Se o David mandar PNGs transparentes limpos, entram pelo scripts/processar-fotos.mjs.
 - Fotos de ingredientes fornecidas: licença a confirmar antes de publicar (docs/assets.md).
 
 ## Próximo passo

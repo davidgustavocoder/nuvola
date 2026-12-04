@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256"><!-- Nuvola (DEMO): ilustração própria, substituta até haver recorte fotográfico com licença limpa -->
-    <circle cx="32" cy="32" r="27" fill="#8C5A8B"/><circle cx="32" cy="32" r="22" fill="#F6EEDC"/><circle cx="32" cy="32" r="18.5" fill="#F3C94A"/>
-    <g fill="#33260F"><ellipse cx="26" cy="25" rx="2.2" ry="2.8"/><ellipse cx="37" cy="24" rx="2.2" ry="2.8"/><ellipse cx="41" cy="34" rx="2.2" ry="2.8"/><ellipse cx="33" cy="40" rx="2.2" ry="2.8"/><ellipse cx="23" cy="36" rx="2.2" ry="2.8"/><ellipse cx="31" cy="31" rx="2.2" ry="2.8"/></g>
-    <circle cx="25" cy="22" r="5" fill="#fff" opacity=".3"/>
-  </svg>

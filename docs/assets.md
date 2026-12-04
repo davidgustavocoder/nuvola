@@ -14,10 +14,10 @@ Originais em `C:\Users\david\OneDrive\Apps\Desktop\fotos nuvola` (fora do reposi
 | `ingr/flor-de-sal` | tigela de sal (nome Pngtree) | idem | hero, faixa | em uso |
 | `ingr/chocolate`, `-b`, `-c` | `transferir (3).jpg` | idem | hero (cacau), recorte do título, faixa ("Cacau fino") | em uso |
 | `ingr/manga`, `manga-b` | `Manga.jpg`, `transferir (13).jpg` | idem | estação (Manga) | em uso |
-| `ingr/pistache-noz.svg`, `pistache-grao.svg`, `maracuja.svg`, `maracuja-sementes.svg`, `maracuja-gota.svg` | ilustração própria (símbolos do antigo `ingredientes.svg`) | Própria | hero (pistache, maracujá), estação (maracujá), faixa | **substituto**: as únicas referências fotográficas de pistache e maracujá são prévias do Adobe Stock com marca d'água. Não foram usadas. |
+| `ingr/pistache-noz`, `pistache-grao`, `maracuja`, `maracuja-sementes` (.webp) | PNG transparentes originais feitos pelo David no Codex (`Documents/Codex/2026-12-03/pro/outputs/nuvola-recortes-originais`) | Do David (originais) | hero (pistache, maracujá), estação (maracujá), faixa | em uso desde 2026-12-04; substituíram as ilustrações SVG provisórias |
 
 Não usados, por decisão: prévias com marca d'água ou xadrez falso embutido (Adobe Stock: pistache, maracujá e limão; pngtree: cacau; café; Vecteezy: caramelo; imagens com fundo xadrez "transparente" falso). Marca d'água não se remove.
 
-**Para trocar pistache e maracujá por foto:** salvar PNGs transparentes limpos (ex.: gerados no ChatGPT, como os potes) e incluí-los em `RECORTES` no `processar-fotos.mjs`. Depois, em `site/js/sabores.js`, tirar o `.svg` dos nomes (`pistache-noz.svg` → `pistache-noz`) e, no `index.html`, trocar os quatro `src` com `.svg`.
+**Recortes com transparência:** a etapa 4 do `processar-fotos.mjs` (`ORIG`) lê PNGs com alfa. Ela apara pelo alfa, limpa a franja e embute a mesma sombra dos outros recortes. A pasta é o 2º argumento do script.
 
 Legado: `img/pote-*.svg` (gerados por `scripts/gerar-potes.mjs`) e `img/ingredientes.svg` ficam no repositório como reserva, mas a página não os usa mais.

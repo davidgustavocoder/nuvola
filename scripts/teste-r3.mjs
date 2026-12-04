@@ -27,10 +27,11 @@ const tema = (p) => p.evaluate(() => getComputedStyle(document.documentElement).
     for (const s of SABORES) for (const src of [poteSrc(s), potePeq(s)]) if (!(await carrega(src))) falhas.push(src);
     const svgUse = document.querySelectorAll('use[href*="ingredientes.svg"]').length;
     const antigos = [...document.images].filter((i) => /img\/pote-[a-z-]+\.(svg|webp)/.test(i.getAttribute('src') || '')).length;
-    return { n: SABORES.length, falhas, svgUse, antigos };
+    const ingrSvg = [...document.images].filter((i) => /img\/ingr\/.+\.svg/.test(i.getAttribute('src') || '')).length;
+    return { n: SABORES.length, falhas, svgUse, antigos, ingrSvg };
   });
   ok('18 potes fotográficos + 18 miniaturas carregam', r.n === 18 && !r.falhas.length, r.falhas.join(', ') || `${r.n} sabores`);
-  ok('nenhuma imagem antiga (svg de pote ou sprite de ingrediente) na página', !r.svgUse && !r.antigos, JSON.stringify({ use: r.svgUse, antigos: r.antigos }));
+  ok('nenhuma imagem antiga (svg de pote, sprite ou recorte .svg) na página', !r.svgUse && !r.antigos && !r.ingrSvg, JSON.stringify({ use: r.svgUse, antigos: r.antigos, ingrSvg: r.ingrSvg }));
   await rolar(p, '#sabores', 0); await p.waitForTimeout(600);
   const cards = await p.evaluate(() => [...document.querySelectorAll('.cartao__pote')].every((i) => /potes\/pote-/.test(i.currentSrc || i.src)));
   ok('catálogo usa as fotos', cards);
@@ -130,7 +131,7 @@ const tema = (p) => p.evaluate(() => getComputedStyle(document.documentElement).
   const u = await p.evaluate(() => { const r = document.querySelector('#trilho .ic:last-child').getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), w: innerWidth }; });
   ok('faixa: último cartão entra inteiro', u.r <= u.w && u.l >= 0, JSON.stringify(u));
   const fotos = await p.evaluate(() => [...document.querySelectorAll('.ic__img')].map((i) => i.getAttribute('src').split('/').pop()));
-  ok('faixa: 8 recortes (6 fotos + 2 ilustrações sem foto limpa)', fotos.length === 8 && fotos.filter((f) => f.endsWith('.webp')).length === 6, fotos.join(' '));
+  ok('faixa: 8 recortes fotográficos (WebP)', fotos.length === 8 && fotos.every((f) => f.endsWith('.webp')), fotos.join(' '));
   await rolar(p, '#perfis'); await p.waitForTimeout(800);
   const tam = [];
   for (let k = 0; k < 4; k++) {

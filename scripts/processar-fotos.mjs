@@ -4,13 +4,16 @@
 // 2. Pote vazio (500 ml / 1 L) → site/public/img/potes/vazio.webp: corta o gelato acima da borda e desenha o interior.
 // 3. Recortes de ingredientes (fundo branco removido + sombra suave) → site/public/img/ingr/<nome>.webp.
 //    Só fontes SEM marca d'água. Fontes com marca d'água (Adobe Stock, pngtree, Vecteezy) não são usadas.
-// Uso: node scripts/processar-fotos.mjs ["C:/.../fotos nuvola"]
+// 4. Recortes originais com transparência (pistache e maracujá, feitos pelo David no Codex) → img/ingr/<nome>.webp,
+//    aparados pelo alfa, com a mesma escala de margem e a mesma sombra dos outros recortes.
+// Uso: node scripts/processar-fotos.mjs ["C:/.../fotos nuvola"] ["C:/.../nuvola-recortes-originais"]
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SABORES } from '../site/js/sabores.js';
 
 const PASTA = process.argv[2] || 'C:/Users/david/OneDrive/Apps/Desktop/fotos nuvola';
+const ORIGINAIS = process.argv[3] || 'C:/Users/david/Documents/Codex/2026-12-03/pro/outputs/nuvola-recortes-originais';
 const OUT_P = 'site/public/img/potes', OUT_I = 'site/public/img/ingr';
 fs.mkdirSync(OUT_P, { recursive: true }); fs.mkdirSync(OUT_I, { recursive: true });
 const b64 = (f) => fs.readFileSync(f).toString('base64');
@@ -134,6 +137,28 @@ for (const [arq, cx, nome, lado, maior, lim = 228] of RECORTES) {
     o.drawImage(c, a0, b0, a1 - a0, b1 - b0, m, m * 0.7, w, h);
     return await blob(out, 0.86);
   }, [`data:image/${mime(f)};base64,${b64(f)}`, cx, lado, maior, lim]);
+  salvar(`${OUT_I}/${nome}.webp`, url);
+}
+// 4. PNG transparentes: apara pelo alfa, limpa a franja semitransparente e embute a sombra
+const ORIG = [['pistache-noz.png', 'pistache-noz', 460], ['pistache-grao.png', 'pistache-grao', 320], ['maracuja.png', 'maracuja', 460], ['maracuja-sementes.png', 'maracuja-sementes', 340]];
+for (const [arq, nome, lado] of ORIG) {
+  const f = path.join(ORIGINAIS, arq);
+  if (!fs.existsSync(f)) { console.log('ausente:', f); continue; }
+  const url = await pg.evaluate(async ([data, lado]) => {
+    const img = await carregar(data); const W = img.naturalWidth, H = img.naturalHeight;
+    const c = new OffscreenCanvas(W, H), x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const id = x.getImageData(0, 0, W, H), px = id.data;
+    // franja: pixels quase transparentes somem; a borda restante fica um pouco mais macia
+    for (let k = 0; k < W * H; k++) { const a = px[k * 4 + 3]; if (a < 40) px[k * 4 + 3] = 0; else if (a < 200) px[k * 4 + 3] = Math.round(a * 0.8); }
+    x.putImageData(id, 0, 0);
+    const [a0, b0, a1, b1] = caixa(px, W, H, 20);
+    const s = lado / Math.max(a1 - a0, b1 - b0), w = (a1 - a0) * s, h = (b1 - b0) * s, m = Math.round(lado * 0.12);
+    const out = new OffscreenCanvas(Math.round(w + m * 2), Math.round(h + m * 2)), o = out.getContext('2d');
+    o.imageSmoothingQuality = 'high';
+    o.shadowColor = '#2a1d1430'; o.shadowBlur = Math.round(lado * 0.05); o.shadowOffsetY = Math.round(lado * 0.035);
+    o.drawImage(c, a0, b0, a1 - a0, b1 - b0, m, m * 0.7, w, h);
+    return await blob(out, 0.86);
+  }, [`data:image/png;base64,${b64(f)}`, lado]);
   salvar(`${OUT_I}/${nome}.webp`, url);
 }
 await b.close();

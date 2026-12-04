@@ -12,4 +12,4 @@
   - **Pedido:** "Tamanhos" com dois copos vazios; "+" no catálogo com aviso, motivo e saída no limite; miniaturas em "Seus sabores"; espaços com silhueta na barra; painel do pedido fixo no desktop até antes da grade.
   - **Acabamento:** desfoque dos vizinhos mais leve (0,75 px / 140 ms); fundo #F4EBE3 em Sabores; recortes flutuando no título "O que vai no seu gelato?"; potes maiores nos perfis; avaliações editoriais com 5 estrelas reveladas na rolagem; ondas entre perfis e avaliações e entre dúvidas e o fecho.
   - **Movimento:** pausa única para tudo que flutua, mostrada só quando há flutuação na tela; movimento reduzido ligado com a página aberta volta à rolagem nativa.
-
+- Revisão 3 (complemento): pistache e maracujá passaram a usar os recortes fotográficos originais do David, em WebP transparente (hero, estação e faixa). As ilustrações SVG provisórias saíram.
